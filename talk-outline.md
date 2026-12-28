@@ -212,7 +212,14 @@ To linearize, give each operation one moment inside its interval where it takes 
 
 **Careful:** in the paper a history also has the steps inside the operations, and the coin flips. The slide leaves them out.
 
-**Prefix (say it on slide 22).** Cut a history at some moment, and the part before the cut is a prefix G: the run so far. Before the flip, H and H′ have the same prefix G. One prefix can have many futures.
+**Prefix and lock (slide 22).** Stop the same run just before the flip. What we have so far is a prefix G of the history. Ask f to linearize G now, before anybody knows the coin, and lock the answer.
+
+| | Order |
+|---|---|
+| Locked before the flip, f(G) | Write(2) |
+| Added after the flip (c = 0) | Write(0), Read → 0 |
+
+The coin may choose what is added. It can't change what is already there. The slide shows only c = 0. Say in words that c = 2 must keep the same f(G). Slide 23 shows both coins, and there our register fails.
 
 **Definition (simplified).** A set of histories is strongly linearizable if there is a function f, defined on all the histories and all their prefixes, such that:
 - **(L)** f(H) is a linearization of H;
@@ -220,7 +227,7 @@ To linearize, give each operation one moment inside its interval where it takes 
 
 **Linearizability judges one history at a time. Strong linearizability judges the whole tree of possible futures.**
 
-**Draw:** a tree that branches at the coin, with f(G) written at the fork.
+**On the slide:** one future, c = 0, added after the locked f(G). The tree with both futures comes back on slide 23.
 
 **The register fails [ours, from the paper's example].** Let G be the run up to the flip. `Write(2)` is complete and the read is pending.
 - If c = 0, the read returned 0, so the order is `Write(2)`, `Write(0)`, `Read`. It starts with **Write(2)**.

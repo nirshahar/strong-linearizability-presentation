@@ -51,7 +51,7 @@ They come back throughout, so the class learns each picture once.
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
-| 1 | Linearizable Implementations Do Not Suffice for Randomized Distributed Computation | The authors, and both speakers with the half each one presents | 1 |
+| 1 | Linearizable Implementations Do Not Suffice for Randomized Distributed Computation | The authors, and both speakers with the half each one presents. A button jumps to slide 30, the start of Almog's half, and restarts the timer | 1 |
 | 2 | Most papers build an object. This one shows a limit, and a fix | Most papers so far: an implementation, and a proof that it is linearizable. Build: this paper's impossibility ✕; its mitigation (lock) | 1.5 |
 | 3 | Today: a rigged bet, a fix, and a case with no fix | The contents as a path of icons: example, model, counterexamples, definition, theorem. Build: the second half | 1 |
 | 4 | Every round is legal, so why do you never win? | **Live:** the class bets on a coin (H or T) and never wins. Build: both orders are legal, and the bookkeeper picks after the coin; the chance to win is 0, not 1/2 **[ours]** | 1.5 |
@@ -104,7 +104,7 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 20 | What went wrong: the past was still open | A short reminder of the algorithm: the register starts at 1; w does Write(2), flips c = 0 or 2, then Write(c); p reads at any time; the adversary wants a small result. Build: the tree of futures for slide 14, with Write(2) finished ✓ and Read open; "before or after?" | 1.5 |
 | 21 | A history lists every invocation and response | A run as two timelines: p's Read overlaps w's Write(2) and Write(0). Build: **animated**, each start and end drops into a list, the history H; the moment each operation takes effect; **animated**, each invocation moves next to its response, the linearized history | 1.5 |
-| 22 | Strong linearizability: the future only adds to the end | The definition in two lines, (L) and (P), beside a tree with the same locked f(G) in both futures | 2 |
+| 22 | Strong linearizability: the future only adds to the end | The run from slide 21, cut just before the flip: the prefix G in a frame. Build: **animated**, f linearizes G and locks it 🔒 (Read is still open: left out for now); **animated**, c = 0, the new events drop into the history H; **animated**, f linearizes H, and they are only added after f(G); the definition, (L) and (P) | 2 |
 | 23 | Our register fails the test | Tree of futures, with G: Write(2) finished ✓, Read open. Build: the order for c = 0; the order for c = 2; f(G) must contain Write(2), so it can't start both **[ours]** | 2.5 |
 
 ## Block 7: it is sufficient (9 min)
@@ -112,7 +112,7 @@ They come back throughout, so the class learns each picture once.
 | # | Title | On the slide | Min |
 |---|---|---|---|
 | 24 | Strongly linearizable: no new attacks | "Any attack here": any strong adversary with strongly linearizable objects. Build: "is also an attack here": some strong adversary with atomic objects, the same results for all coins; the implementation adds no power to the strong adversary ✓ | 1.5 |
-| 25 | Idea: replay the attack with atomic objects, in f's order | A run with overlapping operations. Build: an arrow f to the same operations in a row; same results ✓ | 1 |
+| 25 | Idea: replay the attack with atomic objects, in f's order | The run H_c on the timelines of p and w: p's op 1 overlaps w's op 2, then w flips and does op 3. Build: an arrow f to the same operations in a row; same results ✓ | 1 |
 | 26 | Check: no peeking at future coins | Two rows of coins that agree on the first three. Build: A acts the same; from there on it may differ | 1.5 |
 | 27 | The catch: f may place the flip too late | The run: a has finished, b and d are still running at the flip. Build: two legal orders; what comes second depends on the coin ✕; Lemma 4.8 moves the flips left ✓; only a is before the flip | 3 |
 | 28 | So everything before the flip is the same | Two orders, for two coin results. Build: (P); the last operation is in; the flip is out; so f(G) is the same ∎ | 1.5 |
@@ -134,7 +134,7 @@ They come back throughout, so the class learns each picture once.
 | # | Title | On the slide | Min |
 |---|---|---|---|
 | 32 | The other way: no gain means strongly linearizable runs | The slide 24 picture, for one strong adversary and plain linearizable objects. Build: then these runs are strongly linearizable | 2 |
-| 33 | Build f from the matching atomic run | A run and its matching atomic order, with f(G) boxed. Build: G grows, and f(G) grows at the end | 2 |
+| 33 | Build f from the matching atomic run | A run on the timelines of p, q and r, and its matching atomic order, with f(G) boxed. Build: G grows, and f(G) grows at the end | 2 |
 | 34 | Proof: f(G) is a linearization of G | **Proof.** Three things to check. Build: the third one by contradiction, on a small timeline | 1.5 |
 | 35 | It doesn't matter which future we pick | Tree with two futures. Build: the same f(G) boxed in both | 1.5 |
 | 36 | The theorem looks at one algorithm at a time | A grid of algorithms, all broken ✕. Build: one algorithm with one adversary ✓ | 1 |
@@ -145,7 +145,7 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 37 | Check objects one at a time, build them from parts | Three locked objects make a locked system. Build: swapping in a locked part keeps O locked | 1.5 |
 | 38 | Rule of thumb: is the moment known when it happens? | A lock-based operation with its moment marked: always here ✓. Build: the register's read: here, or here? The coin decides ✕ | 2 |
-| 39 | Proof: a moment known in time is enough | **Proof.** Three overlapping operations with their dots; f sorts by the dots. Build: (L); a cut G, and (P); strongly linearizable ∎ **[ours, from section 4.7]** | 1.5 |
+| 39 | Proof: a moment known in time is enough | **Proof.** Three overlapping operations on the timelines of p, q and r, with their dots; f sorts by the dots. Build: (L); a cut G, and (P); strongly linearizable ∎ **[ours, from section 4.7]** | 1.5 |
 | 40 | Some well-known implementations pass, others don't | Six small icons. Passes: code in a lock, fine-grained list, universal construction. Build: fails: bit register, Afek et al. snapshot, Herlihy–Wing queue | 1.5 |
 
 ## Block 11: the counter game, atomic case (8 min)
@@ -213,7 +213,7 @@ Show these only if someone asks.
 | B6 | "What was known before this paper?" (slide 2) | Two lines of earlier work: objects (1990, 1993) under "Can it happen?", adversaries (1987, 1988) under "How often?". Build: both lead into this paper, with its three additions |
 | B7 | "Can you show the proof line by line?" (slide 28) | **Proof.** Slide 28 as four lines, each with its reason. Build: one line per click, then "A is strong ∎" |
 | B8 | "What exactly may each adversary see?" (slide 16) | **Proof.** One rule for all three: if c and d agree on the first k flips, the runs are the same up to flip k+1. Build: what strong, oblivious and weak add to it |
-| B9 | "What exactly does the theorem say?" (slide 24) | **Proof.** "Same results" as a picture: one order explains both runs. Build: Theorem 4.6 with its quantifiers |
+| B9 | "What exactly does the theorem say?" (slide 24) | **Proof.** "Same results" as a picture: the implemented and the atomic run on the timelines of p and w, and one order explains both. Build: Theorem 4.6 with its quantifiers |
 
 # If you run late
 
