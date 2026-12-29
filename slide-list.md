@@ -28,8 +28,8 @@
 
 They come back throughout, so the class learns each picture once.
 
-1. **Timeline:** one line per process, a bar for each operation, and a coin where a flip happens. Slides 4, 7, 12, 14, 16, 18, 19, 27, 28, 34, 38, 39, 44, 46, 49, 55.
-2. **Tree of futures:** one path that splits at the coin, with the order so far written at the fork. Slides 20, 22, 23, 26, 27, 28, 30, 35. On 26 to 28 the question is always the same: where does it split?
+1. **Timeline:** one line per process, a bar for each operation, and a coin where a flip happens. Slides 4, 7, 12, 14, 16, 18, 19, 20, 21, 22, 23, 25, 27, 28, 33, 34, 38, 39, 44, 46, 49, 55.
+2. **Tree of futures:** one path that splits at the coin, with the order so far written at the fork. Slides 26, 27, 28, 30, 35. On 26 to 28 the question is always the same: where does it split?
 3. **Paused processes:** k processes, each stopped after one step. Slides 47, 50, 51, 52, 53.
 
 ## Time checks
@@ -102,10 +102,10 @@ They come back throughout, so the class learns each picture once.
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
-| 20 | What went wrong: the past was still open | A short reminder of the algorithm: the register starts at 1; w does Write(2), flips c = 0 or 2, then Write(c); p reads at any time; the adversary wants a small result. Build: the tree of futures for slide 14, with Write(2) finished ✓ and Read open; "before or after?" | 1.5 |
+| 20 | What went wrong: the past was still open | The register algorithm drawn as its run in the attack: p's Read is open the whole time, w does Write(2), flips c = 0 or 2, then Write(c). Build: a dashed line at the flip, and under the run, in the same columns, its only legal order for c = 0 and for c = 2, where only the Read moves; "The coin puts the Read before or after Write(2)" | 1.5 |
 | 21 | A history lists every invocation and response | A run as two timelines: p's Read overlaps w's Write(2) and Write(0). Build: **animated**, each start and end drops into a list, the history H; the moment each operation takes effect; **animated**, each invocation moves next to its response, the linearized history | 1.5 |
 | 22 | Strong linearizability: the future only adds to the end | The run from slide 21, cut just before the flip: the prefix G in a frame. Build: **animated**, f linearizes G and locks it 🔒 (Read is still open: left out for now); **animated**, c = 0, the new events drop into the history H; **animated**, f linearizes H, and they are only added after f(G); the definition, (L) and (P) | 2 |
-| 23 | Our register fails the test | Tree of futures, with G: Write(2) finished ✓, Read open. Build: the order for c = 0; the order for c = 2; f(G) must contain Write(2), so it can't start both **[ours]** | 2.5 |
+| 23 | Our register fails the test | The same picture as slide 20, with the prefix G marked before the flip. Build: the legal order for c = 0; the legal order for c = 2; frames on how each order starts, and ✕ f(G) must contain Write(2), so it can't start both **[ours]** | 2.5 |
 
 ## Block 7: it is sufficient (9 min)
 

@@ -192,7 +192,7 @@ All entries start at 0, and the adversary wants a small sum in p's scan.
 
 **Goal:** the definition feels like the obvious fix. Source: Definition 4.1, p. 8.
 
-**Say:** What went wrong? The same thing in both examples. Slide 20 draws the register, and you say the snapshot. At the flip, one operation had finished, and p's operation was *still open*. The coin decided which came first:
+**Say:** What went wrong? The same thing in both examples. Slide 20 draws the register, and you say the snapshot. At the flip, one operation had finished, and p's operation was *still open*. p's operation had started first, so it overlaps the finished one and may go before or after it. The coin decided which:
 
 | | Finished | Still open | p's operation comes after | p's operation comes before |
 |---|---|---|---|---|
@@ -227,7 +227,7 @@ The coin may choose what is added. It can't change what is already there. The sl
 
 **Linearizability judges one history at a time. Strong linearizability judges the whole tree of possible futures.**
 
-**On the slide:** one future, c = 0, added after the locked f(G). The tree with both futures comes back on slide 23.
+**On the slide:** one future, c = 0, added after the locked f(G). Both futures, c = 0 and c = 2, come back on slide 23, one under the other.
 
 **The register fails [ours, from the paper's example].** Let G be the run up to the flip. `Write(2)` is complete and the read is pending.
 - If c = 0, the read returned 0, so the order is `Write(2)`, `Write(0)`, `Read`. It starts with **Write(2)**.
@@ -287,7 +287,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 1. Could a weaker condition do the same job?
 2. Does it also protect against weaker adversaries?
 
-**Draw:** the same branching tree as block 6.
+**Draw:** a branching tree: one locked past, two futures.
 
 ## 9. Strong linearizability is necessary (8 min)
 
@@ -465,7 +465,7 @@ If counters are built from read, write and LL/SC, no correctness condition can s
 # Agree on together
 
 - **One vocabulary:** "atomic" means instantaneous, "implemented" means many steps, and "locked" means fixed by strong linearizability.
-- **One picture:** the branching tree, introduced in block 6 and reused in blocks 8 and 9.
+- **One picture:** the branching tree, introduced in block 7 and reused in blocks 8 and 9.
 - **Two promises:** Person 1 mentions locality (block 7), and Person 2 delivers it (block 10). Person 1 says "glued to the next step" (block 4), and Person 2 uses it (blocks 11 and 12).
 
 # What the proofs simplify
