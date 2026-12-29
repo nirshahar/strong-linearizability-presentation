@@ -28,8 +28,8 @@
 
 They come back throughout, so the class learns each picture once.
 
-1. **Timeline:** one line per process, a bar for each operation, and a coin where a flip happens. Slides 4, 7, 12, 14, 16, 18, 19, 27, 34, 38, 39, 44, 46, 49, 55.
-2. **Tree of futures:** one path that splits at the coin, with the order so far written at the fork. Slides 20, 22, 23, 30, 35.
+1. **Timeline:** one line per process, a bar for each operation, and a coin where a flip happens. Slides 4, 7, 12, 14, 16, 18, 19, 27, 28, 34, 38, 39, 44, 46, 49, 55.
+2. **Tree of futures:** one path that splits at the coin, with the order so far written at the fork. Slides 20, 22, 23, 26, 27, 28, 30, 35. On 26 to 28 the question is always the same: where does it split?
 3. **Paused processes:** k processes, each stopped after one step. Slides 47, 50, 51, 52, 53.
 
 ## Time checks
@@ -113,9 +113,9 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 24 | Strongly linearizable: no new attacks | "Any attack here": any strong adversary with strongly linearizable objects. Build: "is also an attack here": some strong adversary with atomic objects, the same results for all coins; the implementation adds no power to the strong adversary ✓ | 1.5 |
 | 25 | Idea: replay the attack with atomic objects, in f's order | The run H_c on the timelines of p and w: p's op 1 overlaps w's op 2, then w flips and does op 3. Build: an arrow f to the same operations in a row; same results ✓ | 1 |
-| 26 | Check: no peeking at future coins | Two rows of coins that agree on the first three. Build: A acts the same; from there on it may differ | 1.5 |
-| 27 | The catch: f may place the flip too late | The run: a has finished, b and d are still running at the flip. Build: two legal orders; what comes second depends on the coin ✕; Lemma 4.8 moves the flips left ✓; only a is before the flip | 3 |
-| 28 | So everything before the flip is the same | Two orders, for two coin results. Build: (P); the last operation is in; the flip is out; so f(G) is the same ∎ | 1.5 |
+| 26 | Check: no peeking at future coins | A's runs for coin 0 and coin 1 as one track that splits. Build: it splits at the flip ✓; a second track, for the class to judge; it splits before the flip, so A peeked ✕ | 1.5 |
+| 27 | The catch: f may place the flip too late | The run on the timelines of p, q and r. Build: **animated**, as on slide 21, each start and end drops into the history H, with the prefix G in a frame: a has finished, b and d have only started; f's two orders as a track; it splits before the flip ✕; **animated**, Lemma 4.8, both flips slide left and become one; now it splits at the flip ✓ | 3 |
+| 28 | So everything before the flip is the same | The run of slide 25 as a history, with the prefix G in a frame and the flip outside it, and f's order for coin 0 and for coin 1, still hidden. Build: where does f(G) end? Before the last operation: too short ✕; after the flip: too long ✕; right at the flip, the same f(G) in both ✓; **animated**, the two orders close into one track that splits at the flip ∎ | 1.5 |
 | 29 | A strongly linearizable object adds no power to the strong adversary | Only this sentence. Leave this up during questions | 0.5 |
 
 ---
