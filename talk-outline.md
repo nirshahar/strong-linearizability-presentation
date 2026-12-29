@@ -254,18 +254,18 @@ Read it as a game: you bring A′, I answer with A. A may depend on A′, but it
 
 **Proof, step 1: replay the attack (1 min).** Take the history H_c that A′ produces on coins c. Let A run the atomic operations in the order f(H_c). The results match, because f(H_c) is a linearization of H_c.
 
-**Step 2: what is left to check (1.5 min).** A must not cheat by using future coins. If c and d agree on the first k flips, A must behave the same up to flip k+1.
+**Step 2: what is left to check (1.5 min).** A must not cheat by using future coins. If c and d agree on the first k flips, A must behave the same up to flip k+1. On slide 26 this is a picture: draw A's run for coin 0 and for coin 1 as one track. It may split at the flip ✓, but not before it ✕.
 
-**Step 3: the catch (3 min).** f may place the *flip itself* too late (example on pp. 10-11). Draw the run first: operation a has finished, and b and d are still running when the coin is flipped. (In the paper they belong to r, p and q.)
+**Step 3: the catch (3 min).** f may place the *flip itself* too late (example on pp. 10-11). Draw the run first: operation a has finished, and b and d are still running when the coin is flipped. (In the paper they belong to r, p and q.) The slide shows it like slide 21, as a history: inv b, inv d, inv a, resp a, **flip**, resp b, resp d. Before the flip, only a has both its invocation and its response.
 
 | Coin | Order given by f |
 |---|---|
 | 0 | a, b, d, **flip** |
 | 1 | a, **flip**, d, b |
 
-Property (P) holds, but A would need to know the coin before flipping it. **Lemma 4.8:** we can always move each flip to the earliest legal place. Then, whenever an operation comes immediately before a flip in the order, it had really finished before that flip. State this and skip the proof.
+Property (P) holds, but the track splits right after a, before the flip: the bad picture from slide 26. A would need to know the coin before flipping it. **Lemma 4.8:** we can always move each flip to the earliest legal place. Then, whenever an operation comes immediately before a flip in the order, it had really finished before that flip. State this and skip the proof. On slide 27 the two flips slide left until they meet right after a: past b and d, which were still running, but not past a, which had finished. Now the track splits at the flip.
 
-**Step 4: finish (1.5 min) [condensed from the paper].** Show it as a picture on slide 28. Backup slide B7 has the same proof line by line. Let G be the run up to just before flip k+1. It is the same for c and d.
+**Step 4: finish (1.5 min) [condensed from the paper].** Show it as a picture on slide 28. Backup slide B7 has the same proof line by line. Let G be the run up to just before flip k+1. It is the same for c and d. The slide draws the run as a history again, with G in a frame, and asks one question: where does f(G) end? Before the last operation is too short, after the flip is too long, so it ends right at the flip. Then the two orders close into one track.
 - By (P), f(G) is a prefix of both orders.
 - By the lemma, the operation immediately before the flip had finished, so it is in f(G).
 - The flip has not started, so it is not in f(G).
