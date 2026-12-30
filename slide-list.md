@@ -4,7 +4,7 @@
 
 ## Sections
 
-The talk has nine numbered sections, listed on slide 3. Each section opens with its own slide: the number on a blue panel, one question, and a small copy of the map from slide 3. After that, the number and name are at the bottom left of every slide. The openers have 0 minutes in the plan: read the question out loud and click on.
+The talk has nine numbered sections, listed on slide 3. Each section opens with its own slide: the number on a blue panel, one question, and a small copy of the map from slide 3. After that, the number and name are at the bottom left of every slide. The openers have 0 minutes in the plan: read the question out loud and click on. The menu button at the bottom left of every slide (or C) opens the contents: click a section to jump to its first slide.
 
 | Section | Slides | | Section | Slides |
 |---|---|---|---|---|
