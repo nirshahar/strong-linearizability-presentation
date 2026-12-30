@@ -73,7 +73,7 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 1 | Linearizable Implementations Do Not Suffice for Randomized Distributed Computation | The authors, and both speakers with the half each one presents. A button jumps to slide 37, the start of Almog's half, and restarts the timer | 1 |
 | 2 | Most papers build an object. This one shows a limit, and a fix | Most papers so far: an implementation, and a proof that it is linearizable. Build: this paper's impossibility ✕; its mitigation (lock) | 1.5 |
-| 3 | Today: a rigged bet, a fix, and a case with no fix | The nine sections of the talk, under three pictures. First half: the problem (coin), sections 1 to 4; the fix (lock), sections 5 and 6. Build: second half, its limits (crossed-out lock), sections 7 to 9 | 1 |
+| 3 | Today: a rigged bet, a fix, and a case with no fix | The nine sections of the talk, under three pictures: the problem (coin), the fix (lock) and its limits (crossed-out lock). Build, five clicks: sections 1 to 4, one after another; the fix; sections 5 and 6, the first half; its limits; sections 7 to 9, the second half | 1 |
 | 4 | A rigged bet | **Section 1 opens.** A blue panel with the number, the question "Every round is legal. Can the game still be rigged?", and a small copy of the map from slide 3 with 1 highlighted | 0 |
 | 5 | Every round is legal, so why do you never win? | **Live:** the class bets on a coin (H or T) and never wins. Build: both orders are legal, and the bookkeeper picks after the coin; the chance to win is 0, not 1/2 **[ours]** | 1.5 |
 | 6 | Linearizability preserves what can happen, not how likely it is | Only this sentence | 0.5 |
