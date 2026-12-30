@@ -1,6 +1,6 @@
 # Slide list
 
-66 slides: 35 for Person 1 and 31 for Person 2, plus 9 backups. Eight of them only open a section. The slides are in [presentation.html](presentation.html). Slides 12, 16 and 57 are **live**: the class plays on them. The slides are mostly pictures. Everything the presenter needs for a slide is behind the small **i** button in its bottom-right corner (or press I): the sentence to land, what each click shows, what to say and stress, likely questions with answers, what is simplified, what to cut if late, the source pages and the bridge to the next slide. The same notes, with a timer, open in a second window with S. Use I to rehearse; during the talk use S on your own screen, because the I panel shows on the projector if you mirror. The older versions are [before-new-opening/](before-new-opening/presentation.html) (this deck before the first half was reordered, with its own slide list and outline), [before-notes-button/](before-notes-button/presentation.html) (the same slides before the notes button, with the shorter notes), [before-design-fixes/](before-design-fixes/presentation.html) (this deck before the projector and emphasis fixes), [before-proofs/](before-proofs/presentation.html) (the same talk without the proofs, with its own slide list and outline), [presentation-more-text.html](presentation-more-text.html) (more text on the slides) and [presentation-slides-only.html](presentation-slides-only.html) (no live slides, no introduction). Their slides have other numbers, so go by the title. The last two don't have the corrections made after the critique. What to say, likely questions and sources are in [talk-outline.md](talk-outline.md), under the same section headings.
+65 slides: 35 for Person 1 and 30 for Person 2, plus 9 backups. Eight of them only open a section. The slides are in [presentation.html](presentation.html). Slides 12, 16 and 56 are **live**: the class plays on them. The slides are mostly pictures. Everything the presenter needs for a slide is behind the small **i** button in its bottom-right corner (or press I): the sentence to land, what each click shows, what to say and stress, likely questions with answers, what is simplified, what to cut if late, the source pages and the bridge to the next slide. The same notes, with a timer, open in a second window with S. Use I to rehearse; during the talk use S on your own screen, because the I panel shows on the projector if you mirror. The older versions are [before-new-opening/](before-new-opening/presentation.html) (this deck before the first half was reordered, with its own slide list and outline), [before-notes-button/](before-notes-button/presentation.html) (the same slides before the notes button, with the shorter notes), [before-design-fixes/](before-design-fixes/presentation.html) (this deck before the projector and emphasis fixes), [before-proofs/](before-proofs/presentation.html) (the same talk without the proofs, with its own slide list and outline), [presentation-more-text.html](presentation-more-text.html) (more text on the slides) and [presentation-slides-only.html](presentation-slides-only.html) (no live slides, no introduction). Their slides have other numbers, so go by the title. The last two don't have the corrections made after the critique. What to say, likely questions and sources are in [talk-outline.md](talk-outline.md), under the same section headings.
 
 ## Sections
 
@@ -8,13 +8,13 @@ The talk has eight numbered sections, listed on slide 3. Each section opens with
 
 | Section | Slides | | Section | Slides |
 |---|---|---|---|---|
-| 1 The model | 5-9 | | 6 Why it is needed | 38-43 |
-| 2 What an adversary can do | 10-17 | | 7 Who passes, who fails | 44-48 |
-| 3 The snapshot attack | 18-21 | | 8 A case with no fix | 49-64 |
+| 1 The model | 5-9 | | 6 Why it is needed | 38-42 |
+| 2 What an adversary can do | 10-17 | | 7 Who passes, who fails | 43-47 |
+| 3 The snapshot attack | 18-21 | | 8 A case with no fix | 48-63 |
 | 4 Strong linearizability | 22-27 | | | |
 | 5 Why it is enough | 28-35 | | | |
 
-Without a number: the introduction (1-4), the recap (36-37) and the summary (65-66).
+Without a number: the introduction (1-4), the recap (36-37) and the summary (64-65).
 
 **How to read it**
 - The **title** is the sentence the audience should remember from that slide.
@@ -40,7 +40,7 @@ Without a number: the introduction (1-4), the recap (36-37) and the summary (65-
 | 1.5√n | the cap: the most people allowed inside (the paper's K, with δ = 0.5) |
 | ∎ | end of a proof |
 
-The second half (slides 36 to 66) uses only p, G, f, f(G), n and √n, plus names for things you can see: operations a, b, d and writers A to E. Everything else is in words: "the line" instead of k, "the group" instead of g, "score" instead of x. The letters are in [talk-outline.md](talk-outline.md) and on the backup slides.
+The second half (slides 36 to 65) uses only p, G, f, f(G), n and √n, plus names for things you can see: operations a, b, d and writers A to E. Everything else is in words: "the line" instead of k, "the group" instead of g, "score" instead of x. The letters are in [talk-outline.md](talk-outline.md) and on the backup slides.
 
 **How the math is typeset.** Formulas are MathML, which the browser draws itself, in one math font (Noto Sans Math) stored inside `presentation.html`. No internet is needed.
 
@@ -48,19 +48,19 @@ The second half (slides 36 to 66) uses only p, G, f, f(G), n and √n, plus name
 
 They come back throughout, so the class learns each picture once.
 
-1. **Timeline:** one line per process, a bar for each operation, and a coin where a flip happens. Slides 7, 13, 15, 17, 20, 21, 24, 25, 26, 27, 30, 31, 33, 34, 40, 41, 46, 47, 53, 55, 58, 64.
+1. **Timeline:** one line per process, a bar for each operation, and a coin where a flip happens. Slides 7, 13, 15, 17, 20, 21, 24, 25, 26, 27, 30, 31, 33, 34, 40, 41, 45, 46, 52, 54, 57, 63.
 2. **Tree of futures:** one path that splits at the coin, with the order so far written at the fork. Slides 32, 33, 34, 36, 42. On 32 to 34 the question is always the same: where does it split?
-3. **Paused processes:** everyone in p's line, each stopped after one step. Slides 56, 59, 60, 61, 62.
+3. **Paused processes:** everyone in p's line, each stopped after one step. Slides 55, 58, 59, 60, 61.
 
 ## Time checks
 
 | Person 1 | You should be starting | Person 2 | You should be starting |
 |---|---|---|---|
 | 4 min | slide 5, section 1 | 2.5 min | slide 38, section 6 |
-| 9 min | slide 10, section 2 | 10.5 min | slide 44, section 7 |
-| 21.5 min | slide 17 | 17 min | slide 49, section 8 |
-| 28.5 min | slide 22, section 4 | 25 min | slide 54 |
-| 36 min | slide 28, section 5 | 42 min | slide 65 |
+| 9 min | slide 10, section 2 | 10.5 min | slide 43, section 7 |
+| 21.5 min | slide 17 | 17 min | slide 48, section 8 |
+| 28.5 min | slide 22, section 4 | 25 min | slide 53 |
+| 36 min | slide 28, section 5 | 42 min | slide 64 |
 | 45 min | questions | 45 min | questions |
 
 ---
@@ -161,54 +161,53 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 38 | Why it is needed | **Section 6 opens.** A blue panel with the number, the question "Could a weaker condition do the same job?", and a small copy of the map from slide 3 with 6 highlighted | 0 |
 | 39 | The other way: no gain means strongly linearizable runs | The claim of slide 29 the other way round, as two boxes: one strong adversary with plain linearizable objects, matched by some strong adversary with atomic ones, the same results for all coins. Build: then these runs are strongly linearizable | 2 |
-| 40 | Build f from the matching atomic run | The implemented run as three timelines. Build, seven clicks: **animated**, as on slide 25, each start and end drops into the history; the matching atomic run; then **animated**, a frame, the prefix G, slides across the history, and a second frame shows f(G) in the atomic run: nothing finished, f(G) is empty; a finished, f(G) is b, a; d started, no change; b finished, no change; d finished, f(G) grows at the end | 2.5 |
+| 40 | Build f from the matching atomic run | The implemented run as three timelines. Build, seven clicks: **animated**, as on slide 25, each start and end drops into the history; the matching atomic run; then **animated**, a frame, the prefix G, slides across the history, and a second frame shows f(G) in the atomic run: nothing finished, f(G) is empty; a finished, f(G) is b, a; d started, no change; b finished, no change; d finished, f(G) grows at the end | 3 |
 | 41 | f(G) is the atomic run, cut at the right place | The construction in one picture, with the example from slide 40: the atomic run b, a, d, and under each box what it is doing in G: still running, finished ✓, not started yet. Build: a cut after the last finished one, and f(G) is what is left of it; one line on why it works, "The start of a legal order is still a legal order" | 1 |
-| 42 | It doesn't matter which future we pick | Tree with two futures. Build: the same f(G) boxed in both | 1.5 |
-| 43 | The theorem looks at one algorithm at a time | A grid of algorithms, all broken ✕. Build: one algorithm with one adversary ✓ | 1 |
+| 42 | It doesn't matter which future we pick | Tree with two futures. Build: the same f(G) boxed in both | 2 |
 
 ## Section 7: who passes, who fails (6.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
-| 44 | Who passes, who fails | **Section 7 opens.** A blue panel with the number, the question "Can we use this in practice?", and a small copy of the map from slide 3 with 7 highlighted | 0 |
-| 45 | Check objects one at a time, build them from parts | Three locked objects make a locked system. Build: swapping in a locked part keeps the object locked | 1.5 |
-| 46 | Rule of thumb: is the moment known when it happens? | A lock-based operation with its moment marked: always here ✓. Build: the register's read: here, or here? The coin decides ✕ | 2 |
-| 47 | Proof: a moment known in time is enough | **Proof.** Three overlapping operations with their dots; f sorts by the dots. Build: it is a linearization ✓; a cut G, and later dots only go to the end ✓; strongly linearizable **[ours, from section 4.7]** | 1.5 |
-| 48 | Some well-known implementations pass, others don't | Six small icons. Passes: code in a lock, fine-grained list, universal construction. Build: fails: bit register, Afek et al. snapshot, Herlihy–Wing queue | 1.5 |
+| 43 | Who passes, who fails | **Section 7 opens.** A blue panel with the number, the question "Can we use this in practice?", and a small copy of the map from slide 3 with 7 highlighted | 0 |
+| 44 | Check objects one at a time, build them from parts | Three locked objects make a locked system. Build: swapping in a locked part keeps the object locked | 1.5 |
+| 45 | Rule of thumb: is the moment known when it happens? | A lock-based operation with its moment marked: always here ✓. Build: the register's read: here, or here? The coin decides ✕ | 2 |
+| 46 | Proof: a moment known in time is enough | **Proof.** Three overlapping operations with their dots; f sorts by the dots. Build: it is a linearization ✓; a cut G, and later dots only go to the end ✓; strongly linearizable **[ours, from section 4.7]** | 1.5 |
+| 47 | Some well-known implementations pass, others don't | Six small icons. Passes: code in a lock, fine-grained list, universal construction. Build: fails: bit register, Afek et al. snapshot, Herlihy–Wing queue | 1.5 |
 
 ## Section 8: a case with no fix, atomic counters (8 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
-| 49 | A case with no fix | **Section 8 opens.** A blue panel with the number, the question "What if the adversary is weaker?", and a small copy of the map from slide 3 with 8 highlighted | 0 |
-| 50 | A new game: pick a random checkout line | People standing in √n lines, next to the four-line program. Build: p joins a line and gets score 4 | 2 |
-| 51 | The weak adversary wants a long line | Three pictures. Build: the score; the cap of 1.5√n; the glued flip | 1.5 |
-| 52 | Atomic counters: the score stays below a constant | The proof as one equation: under 1.5√n others. Build: divided by √n lines; less than 1.5 on average, a constant; the glued flip, so nothing changes in between | 3.5 |
-| 53 | We used "atomic" in exactly one place | The coin glued to the whole `fetch&inc`. Build: the same operation cut into many steps | 1 |
+| 48 | A case with no fix | **Section 8 opens.** A blue panel with the number, the question "What if the adversary is weaker?", and a small copy of the map from slide 3 with 8 highlighted | 0 |
+| 49 | A new game: pick a random checkout line | People standing in √n lines, next to the four-line program. Build: p joins a line and gets score 4 | 2 |
+| 50 | The weak adversary wants a long line | Three pictures. Build: the score; the cap of 1.5√n; the glued flip | 1.5 |
+| 51 | Atomic counters: the score stays below a constant | The proof as one equation: under 1.5√n others. Build: divided by √n lines; less than 1.5 on average, a constant; the glued flip, so nothing changes in between | 3.5 |
+| 52 | We used "atomic" in exactly one place | The coin glued to the whole `fetch&inc`. Build: the same operation cut into many steps | 1 |
 
 ## Section 8, continued: implemented counters (17 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
-| 54 | With implemented counters, the score grows like √n | From "< 1.5" to a large "√n", with the conditions of the theorem as tags | 1 |
-| 55 | Our example: a counter you could write yourself | The LL/SC loop and its timeline: a failed try, then one that works. Build: the lock, "strongly linearizable" **[ours]** | 1 |
-| 56 | The attack: the first step gives the line away | See the build below **[ours]** | 2 |
-| 57 | 10,000 processes: a score of 100 instead of 1.5 | **Live:** line chart, see the data below. L runs 200 new rounds per size **[ours]** | 1 |
-| 58 | The weaker adversary had more to gain | A table of small timelines, atomic and implemented. The strong adversary gets about √n both times ✓. Build: the weak one goes from less than 1.5 to about √n ✕ **[ours]** | 1 |
-| 59 | Any counter: sort by the first step | Everyone in p's line took one step, and p is a random one of them. Nine paused processes. Build: readers, lone writers, overwritten writers; one group has at least a third of the line | 1.5 |
-| 60 | Readers: nobody knows p was there | p, with no trace. Build: the four others return 0 to 3; p counts all of them, at least 4 | 2.5 |
-| 61 | Lone writers: nobody knows which one is p | Memory with p as A. Build: p as C, same memory; the values the five writers return; their average is at least 2, half of the others | 2.5 |
-| 62 | Overwritten writers: p's mark is already gone | p's mark, covered by someone else's. Build: the three others never see p; p counts the rest of its group, at least 3 | 1 |
-| 63 | Put together: about √n | A product, one factor per click: 1/3 (p is in the biggest group) × 1/2 (p counts half of it) × 1/3 (the group is a third of the line) × √n (people in the line). Build: about √n/18, so it grows like √n | 2 |
-| 64 | With read, write and LL/SC, no condition can save us | The coin glued to the whole operation: no gap. Build: glued to the first step only: always a gap; whatever condition we pick, such a counter still fails | 1.5 |
+| 53 | With implemented counters, the score grows like √n | From "< 1.5" to a large "√n", with the conditions of the theorem as tags | 1 |
+| 54 | Our example: a counter you could write yourself | The LL/SC loop and its timeline: a failed try, then one that works. Build: the lock, "strongly linearizable" **[ours]** | 1 |
+| 55 | The attack: the first step gives the line away | See the build below **[ours]** | 2 |
+| 56 | 10,000 processes: a score of 100 instead of 1.5 | **Live:** line chart, see the data below. L runs 200 new rounds per size **[ours]** | 1 |
+| 57 | The weaker adversary had more to gain | A table of small timelines, atomic and implemented. The strong adversary gets about √n both times ✓. Build: the weak one goes from less than 1.5 to about √n ✕ **[ours]** | 1 |
+| 58 | Any counter: sort by the first step | Everyone in p's line took one step, and p is a random one of them. Nine paused processes. Build: readers, lone writers, overwritten writers; one group has at least a third of the line | 1.5 |
+| 59 | Readers: nobody knows p was there | p, with no trace. Build: the four others return 0 to 3; p counts all of them, at least 4 | 2.5 |
+| 60 | Lone writers: nobody knows which one is p | Memory with p as A. Build: p as C, same memory; the values the five writers return; their average is at least 2, half of the others | 2.5 |
+| 61 | Overwritten writers: p's mark is already gone | p's mark, covered by someone else's. Build: the three others never see p; p counts the rest of its group, at least 3 | 1 |
+| 62 | Put together: about √n | A product, one factor per click: 1/3 (p is in the biggest group) × 1/2 (p counts half of it) × 1/3 (the group is a third of the line) × √n (people in the line). Build: about √n/18, so it grows like √n | 2 |
+| 63 | With read, write and LL/SC, no condition can save us | The coin glued to the whole operation: no gap. Build: glued to the first step only: always a gap; whatever condition we pick, such a counter still fails | 1.5 |
 
-**Build for slide 56.**
+**Build for slide 55.**
 1. p flips and does its LL. Its line is now known. Pause p.
 2. Everyone else goes one at a time: a different line finishes, the same line is paused after one step.
 3. The four others in p's line finish `fetch&inc`. The counter is 4.
 4. p resumes, its SC fails, it retries and returns **4**: everyone else in its line.
 
-**Data for slide 57.** From our simulation, with at most 1.5√n people inside (δ = 0.5).
+**Data for slide 56.** From our simulation, with at most 1.5√n people inside (δ = 0.5).
 
 | n | √n | Atomic, at most | This counter, average |
 |---|---|---|---|
@@ -223,8 +222,8 @@ Put √n on the horizontal axis: one line climbs and the other stays flat.
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
-| 65 | The whole paper in one table | Two rows, two columns, and one ✓. The bottom right ✕ is marked "read, write, LL/SC". Build: "needed" | 1.5 |
-| 66 | Linearizability preserves what can happen, not how likely it is | Three short pieces of advice. Leave this up during questions | 1.5 |
+| 64 | The whole paper in one table | Two rows, two columns, and one ✓. The bottom right ✕ is marked "read, write, LL/SC". Build: "needed" | 1.5 |
+| 65 | Linearizability preserves what can happen, not how likely it is | Three short pieces of advice. Leave this up during questions | 1.5 |
 
 ---
 
@@ -236,9 +235,9 @@ Show these only if someone asks.
 |---|---|---|
 | B1 | "Does this happen with other objects?" | The program and two bars: at most 1/2 for atomic, 1 for the Herlihy–Wing queue (pp. 36-37) |
 | B2 | "How do you prove Lemma 4.8?" | The three steps as rows of blocks (p. 11) |
-| B3 | "How does a strong adversary get √n with atomic counters?" (slide 58) | It sees p's line, fills it, and p gets about √n **[ours]** |
+| B3 | "How does a strong adversary get √n with atomic counters?" (slide 57) | It sees p's line, fills it, and p gets about √n **[ours]** |
 | B4 | "Why does a line have about √n people?" | Three boxes: the average, one line far off, all lines fine (Claim 5.10, p. 31) |
-| B5 | "Why is it enough to check each object?" (slide 45) | One run over two objects: each step adds to the end of one order, so also to the end of f (Theorem 4.9, pp. 13-15) |
+| B5 | "Why is it enough to check each object?" (slide 44) | One run over two objects: each step adds to the end of one order, so also to the end of f (Theorem 4.9, pp. 13-15) |
 | B6 | "What was known before this paper?" (slide 2) | Two lines of earlier work: objects (1990, 1993) under "Can it happen?", adversaries (1987, 1988) under "How often?". Build: both lead into this paper, with its three additions |
 | B7 | "Can you show the proof line by line?" (slide 34) | **Proof.** Slide 34 as four lines, each with its reason. Build: one line per click, then "A is strong ∎" |
 | B8 | "What exactly may each adversary see?" (slide 17) | **Proof.** One rule for all three: if c and d agree on the first k flips, the runs are the same up to flip k+1. Build: what strong, oblivious and weak add to it |
@@ -256,7 +255,7 @@ Show these only if someone asks.
 | 1 | Slide 33: show the picture, and give the lemma in one sentence | about 2 min |
 | 2 | Slide 41: skip it, and say "cut after the last finished one" on slide 40 | 1 min |
 | 2 | Slide 42: skip, and say it in one sentence on slide 40 | 1 min |
-| 2 | Slide 47: say "sort by the dots, and later dots go to the end" | about 1 min |
-| 2 | Slide 61: say "a symmetry argument gives half the group size" | about 2 min |
+| 2 | Slide 46: say "sort by the dots, and later dots go to the end" | about 1 min |
+| 2 | Slide 60: say "a symmetry argument gives half the group size" | about 2 min |
 
-Never cut slides 15, 27, 52 or 56. The rest of the talk depends on them.
+Never cut slides 15, 27, 51 or 55. The rest of the talk depends on them.

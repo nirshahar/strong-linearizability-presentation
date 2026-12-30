@@ -6,7 +6,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 **Message of the whole talk:** linearizability preserves *what can happen*, but not *how likely it is*.
 
-**Format:** slides, with three live ones (12, 16 and 57) where the class plays the adversary. Each of the eight sections opens with a short slide with its number and one question. Read the question out loud and click on. The proofs stay ordinary slides: first a picture, then the same thing in symbols.
+**Format:** slides, with three live ones (12, 16 and 56) where the class plays the adversary. Each of the eight sections opens with a short slide with its number and one question. Read the question out loud and click on. The proofs stay ordinary slides: first a picture, then the same thing in symbols.
 
 **Marks used below**
 - **[ours]**: not in the paper; an example or shortcut added for the talk.
@@ -318,7 +318,7 @@ Slides 40 to 42 say this without the symbols: "history" for H_c and "atomic run"
 
 **Rule of thumb:** it passes if, when a step executes, you already know whether it is the operation's linearization point. A fixed line of code is the simplest case.
 
-**Proof (1.5 min, slide 47) [ours, from section 4.7].** Let f(H) be the operations of H, sorted by the moment they take effect.
+**Proof (1.5 min, slide 46) [ours, from section 4.7].** Let f(H) be the operations of H, sorted by the moment they take effect.
 - **(L)** These moments are linearization points, so f(H) is a linearization of H.
 - **(P)** Cut the run at G. Every moment before the cut is already known, and later ones are sorted behind them. So f(G) is a prefix of f(H). ∎
 
@@ -336,7 +336,7 @@ This covers code in a lock, and the LL/SC counter in section 8.
 
 **Avoid:** the paper also lists LazyList as passing. Its `contains` method has no fixed linearization point, so a sharp listener may challenge that. Use FineList if you need a name. [ours]
 
-**Cut first:** the proof on slide 47 (say "sort by the dots, and later dots go to the end"), then composability.
+**Cut first:** the proof on slide 46 (say "sort by the dots, and later dots go to the end"), then composability.
 
 ## Section 8: a case with no fix, atomic counters (8 min)
 
@@ -347,7 +347,7 @@ This covers code in a lock, and the LL/SC counter in section 8.
 | x | the score: the people ahead of p |
 | K = (1+δ)√n, for any δ > 0 | at most 1.5√n people inside |
 | less than 1+δ | less than 1.5 |
-| k, the number of processes in p's line | "the line"; five people on slides 56 and 60 |
+| k, the number of processes in p's line | "the line"; five people on slides 55 and 59 |
 | g, the size of the group | "the group" |
 | Ω(√n) | grows like √n |
 
@@ -374,7 +374,7 @@ return x
 3. p picks one of √n counters at random, so the expected value there is at most (K−1)/√n.
 4. The adversary is weak, so the flip is glued to p's next step. That step is the whole `fetch&inc`, and nobody can get in between. ∎
 
-**As a formula.** Let b_j be the number on counter j just before p flips. Then E[x] ≤ Σ b_j · 1/√n ≤ (K−1)/√n < 1+δ. This is not on slide 52, only here.
+**As a formula.** Let b_j be the number on counter j just before p flips. Then E[x] ≤ Σ b_j · 1/√n ≤ (K−1)/√n < 1+δ. This is not on slide 51, only here.
 
 **Pause on step 4:** it is the only place we used "atomic", and it is what breaks next.
 
@@ -411,7 +411,7 @@ k is about √n, and at most k+1 processes were ever active at once, so the cap 
 
 **The line to land:** this counter *is* strongly linearizable, because a successful SC is its linearization point. It still fails. So strong linearizability does not help against weak adversaries.
 
-**Explain the surprise right away (1 min, slide 58).** Person 1 said a strongly linearizable object adds no power to the *strong* adversary. That still holds, because it gains nothing *compared to atomic counters*. The adversary here is weak:
+**Explain the surprise right away (1 min, slide 57).** Person 1 said a strongly linearizable object adds no power to the *strong* adversary. That still holds, because it gains nothing *compared to atomic counters*. The adversary here is weak:
 
 | Adversary | Atomic counters | Implemented counters | Gain |
 |---|---|---|---|
@@ -440,13 +440,13 @@ Implementing the counter hands the weak adversary the pause that the strong one 
 - **Readers: argue fully (3 min).** Nobody can tell p started. The others get 0, 1, …, k−2, so p gets at least k−1.
 - **Lone writers: the symmetry idea (3 min).** Each wrote to a different place, so memory looks the same whichever of them went first. Run them all in a fixed order. They get different values, and p is equally likely to be any of them, so for g writers p gets at least (0 + 1 + … + (g−1))/g = (g−1)/2 on average.
 - **Overwritten writers: one or two sentences (1 min).**
-- **Putting it together (2 min).** Slide 63 shows it as a product: ⅓ · ½ · ⅓ · √n, about √n/18. Say what each factor is. The 18 is only a constant, and not from the paper. Skip the Chernoff bound and the exact expectation.
+- **Putting it together (2 min).** Slide 62 shows it as a product: ⅓ · ½ · ⅓ · √n, about √n/18. Say what each factor is. The 18 is only a constant, and not from the paper. Skip the Chernoff bound and the exact expectation.
 
 ### 12c. What it means (1.5 min)
 
 If counters are built from read, write and LL/SC, no correctness condition can save us. *Any* condition that some natural LL/SC counter satisfies is met by a counter that still fails.
 
-**Intuition:** it is the gap from slide 58, now for every natural counter of this kind.
+**Intuition:** it is the gap from slide 57, now for every natural counter of this kind.
 
 **Likely questions:**
 - *Can LL/SC even build such counters?* Yes, even wait-free ones (pp. 23-24). That is what makes the result surprising: the counters exist, but none of them is safe.
@@ -484,12 +484,12 @@ Nothing on the slides is false, but the proofs take shortcuts. This is what a sh
 
 | Slide | Shortcut | The full story |
 |---|---|---|
-| 34, B7 | All objects are treated as one | Allowed by locality (slide 45). If nothing comes before the flip, line 3 on B7 isn't needed |
+| 34, B7 | All objects are treated as one | Allowed by locality (slide 44). If nothing comes before the flip, line 3 on B7 isn't needed |
 | 41 | The slide shows how f(G) is built, not the proof that it is a linearization of G | Claim 4.4 (p. 9). The results are right too: f(G) is the start of a legal sequential run. If nothing has finished in G, f(G) is empty |
-| 47 | One moment per operation, on one of its own steps | There are more general cases, such as one step that decides for several operations (section 4.7) |
-| 52 | One fixed situation just before p's flip | Average over all of them. Rounds above the cap score 0, so they only lower the average |
-| 51 to 64 | δ is fixed at 0.5, so the cap is 1.5√n and the atomic bound is 1.5 | The theorems hold for every δ > 0 |
-| 63 | "At least about" instead of ≥, and half the group instead of (g − 1)/2 | Sometimes the line is too long and breaks the cap, and the round scores 0. The chance of that goes to 0 as n grows (section 5.2) |
+| 46 | One moment per operation, on one of its own steps | There are more general cases, such as one step that decides for several operations (section 4.7) |
+| 51 | One fixed situation just before p's flip | Average over all of them. Rounds above the cap score 0, so they only lower the average |
+| 50 to 63 | δ is fixed at 0.5, so the cap is 1.5√n and the atomic bound is 1.5 | The theorems hold for every δ > 0 |
+| 62 | "At least about" instead of ≥, and half the group instead of (g − 1)/2 | Sometimes the line is too long and breaks the cap, and the round scores 0. The chance of that goes to 0 as n grows (section 5.2) |
 | B5 | Two objects, finite runs | The paper covers any number of objects, and infinite runs (pp. 13-15) |
 | B8 | Runs agree "up to flip k+1" | In the paper this includes starting that flip, but not its result (p. 7) |
 | B9 | All objects are swapped at once | The paper lets you swap only some. It compares the runs after removing the steps inside the operations |
