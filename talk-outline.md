@@ -344,6 +344,17 @@ This covers code in a lock, and the LL/SC counter in section 9.
 
 ## Section 9: a case with no fix, atomic counters (8 min)
 
+**Letters here, words on the slides.** The slides fix δ = 0.5, as our simulation does, so K, δ and the formulas with them don't appear there:
+
+| Here and in the paper | On the slides |
+|---|---|
+| x | the score: the people ahead of p |
+| K = (1+δ)√n, for any δ > 0 | at most 1.5√n people inside |
+| less than 1+δ | less than 1.5 |
+| k, the number of processes in p's line | "the line"; five people on slides 57 and 61 |
+| g, the size of the group | "the group" |
+| Ω(√n) | grows like √n |
+
 **Goal:** set up the game and prove the easy half in full. Sources: Figure 4 (p. 24), Theorem 5.2 (p. 25).
 
 **The program.** n processes share √n counters:
@@ -367,7 +378,7 @@ return x
 3. p picks one of √n counters at random, so the expected value there is at most (K−1)/√n.
 4. The adversary is weak, so the flip is glued to p's next step. That step is the whole `fetch&inc`, and nobody can get in between. ∎
 
-**As a formula.** Let b_j be the number on counter j just before p flips. Then E[x] ≤ Σ b_j · 1/√n ≤ (K−1)/√n < 1+δ.
+**As a formula.** Let b_j be the number on counter j just before p flips. Then E[x] ≤ Σ b_j · 1/√n ≤ (K−1)/√n < 1+δ. This is not on slide 53, only here.
 
 **Pause on step 4:** it is the only place we used "atomic", and it is what breaks next.
 
@@ -433,7 +444,7 @@ Implementing the counter hands the weak adversary the pause that the strong one 
 - **Readers: argue fully (3 min).** Nobody can tell p started. The others get 0, 1, …, k−2, so p gets at least k−1.
 - **Lone writers: the symmetry idea (3 min).** Each wrote to a different place, so memory looks the same whichever of them went first. Run them all in a fixed order. They get different values, and p is equally likely to be any of them, so for g writers p gets at least (0 + 1 + … + (g−1))/g = (g−1)/2 on average.
 - **Overwritten writers: one or two sentences (1 min).**
-- **Putting it together (2 min).** Show the one-line formula. Skip the Chernoff bound and the exact expectation.
+- **Putting it together (2 min).** Slide 64 shows it as a product: ⅓ · ½ · ⅓ · √n, about √n/18. Say what each factor is. The 18 is only a constant, and not from the paper. Skip the Chernoff bound and the exact expectation.
 
 ### 12c. What it means (1.5 min)
 
@@ -481,7 +492,8 @@ Nothing on the slides is false, but the proofs take shortcuts. This is what a sh
 | 42 | We don't check that the results are right | They are: f(G) is the start of a legal sequential run. If nothing has finished in G, f(G) is empty |
 | 48 | One moment per operation, on one of its own steps | There are more general cases, such as one step that decides for several operations (section 4.7) |
 | 53 | One fixed situation just before p's flip | Average over all of them. Rounds above the cap score 0, so they only lower the average |
-| 64 | ≳ instead of ≥ | Sometimes the line is too long and breaks the cap, and the round scores 0. The chance of that goes to 0 as n grows (section 5.2) |
+| 52 to 65 | δ is fixed at 0.5, so the cap is 1.5√n and the atomic bound is 1.5 | The theorems hold for every δ > 0 |
+| 64 | "At least about" instead of ≥, and half the group instead of (g − 1)/2 | Sometimes the line is too long and breaks the cap, and the round scores 0. The chance of that goes to 0 as n grows (section 5.2) |
 | B5 | Two objects, finite runs | The paper covers any number of objects, and infinite runs (pp. 13-15) |
 | B8 | Runs agree "up to flip k+1" | In the paper this includes starting that flip, but not its result (p. 7) |
 | B9 | All objects are swapped at once | The paper lets you swap only some. It compares the runs after removing the steps inside the operations |
