@@ -6,7 +6,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 **Message of the whole talk:** linearizability preserves *what can happen*, but not *how likely it is*.
 
-**Format:** slides, with four live ones (4, 11, 15 and 48) where the class plays the adversary. The proofs stay ordinary slides: first a picture, then the same thing in symbols.
+**Format:** slides, with four live ones (4, 11, 15 and 49) where the class plays the adversary. The proofs stay ordinary slides: first a picture, then the same thing in symbols.
 
 **Marks used below**
 - **[ours]**: not in the paper; an example or shortcut added for the talk.
@@ -42,7 +42,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 - *Is there an actual lower bound?* Yes, in the second half: Ω(√n) for a weak adversary, compared to a constant with atomic counters (Theorem 5.3).
 - *Was this the first paper to notice the problem?* It presents strong linearizability as a new condition and cites nobody who noticed the problem earlier, but it never says outright that it was first. Say exactly that. Backup slide B6 shows the earlier work: linearizability (Herlihy and Wing, 1990) and snapshots (1993) on one side, adversary models (Chor, Israeli and Li, 1987; Abrahamson, 1988) on the other.
 
-**Contents (1 min, slide 3).** First half: example, model, two counterexamples, definition, theorem. Second half: the fix is needed, who passes, the checkout-line game, a case with no fix, summary. It is only a map, so don't explain the words yet.
+**Contents (1 min, slide 3).** The slide has three parts: the problem, the fix, its limits. First half: example, model, two counterexamples, definition, theorem. Second half: the fix is needed, who passes, the checkout-line game, a case with no fix, summary. It is only a map, so don't explain the words yet.
 
 **The first example, live [ours] (1.5 min, slide 4):** the class bets on a coin while it is in the air. If they're wrong, the bookkeeper counts the bet as *before* the flip, and they lose. If they're right, the bookkeeper counts it as *after* the flip: too late, no bet. They never win.
 - The bet is an operation in progress. It overlaps the flip, so both orders are legal.
@@ -141,8 +141,9 @@ The expected value is **1/2**, not 1. **Live:** slide 15 repeats this schedule 1
 | **Strong** | Sees each flip immediately, and can then let anyone move | in the game on slide 11 |
 | **Oblivious** | Fixes the whole schedule in advance and never sees a coin | in the attack on slide 14 |
 | **Weak** | The flip and that process's *own* next step on a shared object are glued together. Only then can it choose who moves | next, on the snapshot |
+| **Offline** | Knows every flip in advance. We only name it, and don't use it | not at all |
 
-**Why this order:** strong is the obvious one and oblivious is the other extreme, and the class has just met both. Weak is easier to place once both ends are known, and the snapshot uses it right away. None of the three can see future flips.
+**Why this order:** strong is the obvious one and oblivious is the other extreme, and the class has just met both. Weak is easier to place once both ends are known, and the snapshot uses it right away. None of these three can see future flips. The one that can is called **offline** in the paper (p. 7). It comes last, and slide 27 checks that our adversary isn't secretly one.
 
 **The line to land:** the oblivious adversary on the bit register (1/2) beat the strong one on the atomic register (1). Weakening the adversary does not rescue us.
 
@@ -152,7 +153,7 @@ The expected value is **1/2**, not 1. **Live:** slide 15 repeats this schedule 1
 
 > If c and d agree on the first k flips, then H_c and H_d are the same up to flip k+1.
 
-This holds for all three. Strong adds nothing. Oblivious adds: A(c) is the same for every c. Weak adds: after a flip by p, the next step is p's. Both big proofs use only this rule about the adversary, and slide 26 shows it as a picture.
+This holds for all three. Strong adds nothing. Oblivious adds: A(c) is the same for every c. Weak adds: after a flip by p, the next step is p's. Both big proofs use only this rule about the adversary, and slide 27 shows it as a picture.
 
 **Plant this for Person 2:** "glued to the next *step*". When the object is implemented, a step is not the whole operation.
 
@@ -192,9 +193,9 @@ All entries start at 0, and the adversary wants a small sum in p's scan.
 
 **Goal:** the definition feels like the obvious fix. Source: Definition 4.1, p. 8.
 
-**Say:** What went wrong? The same thing in both examples. Slide 20 draws the register, and you say the snapshot. At the flip, one operation had finished, and p's operation was *still open*. p's operation had started first, so it overlaps the finished one and may go before or after it. The coin decided which:
+**What went wrong (1.5 min, slide 20).** The same thing in both examples. The slide draws the attack on the register as one run, stops it at the flip, and shows the order for each coin. You say the snapshot. At the flip, one operation had finished, and p's operation was *still running*. p's operation had started first, so it overlaps the finished one and may go before or after it. The coin decided which, so it decided the place of an operation that was already over:
 
-| | Finished | Still open | p's operation comes after | p's operation comes before |
+| | Finished | Still running | p's operation comes after | p's operation comes before |
 |---|---|---|---|---|
 | Register | `Write(2)` | `Read` | c = 0, returns 0 | c = 2, returns 1 |
 | Snapshot | `update(6)` | `scan` | c = −1, sum −6 | c = 1, sum 2 |
@@ -232,7 +233,7 @@ The coin may choose what is added. It can't change what is already there. The sl
 **The register fails [ours, from the paper's example].** Let G be the run up to the flip. `Write(2)` is complete and the read is pending.
 - If c = 0, the read returned 0, so the order is `Write(2)`, `Write(0)`, `Read`. It starts with **Write(2)**.
 - If c = 2, the read returned 1, so the order is `Read`, `Write(2)`, `Write(2)`. It starts with **Read**.
-- f(G) must contain the completed `Write(2)` and be a prefix of both orders. That is impossible.
+- f(G) must contain the completed `Write(2)` and be a prefix of both orders. For c = 0 it would have to be `Write(2)`, for c = 2 it would have to be `Read`, `Write(2)`. There is only one f(G), fixed before the flip, so that is impossible. The slide frames both candidates.
 
 **Likely question:** *May f(G) include an unfinished operation?* Yes. But once included, its position and its response are locked.
 
@@ -240,7 +241,7 @@ The coin may choose what is added. It can't change what is already there. The sl
 
 **Goal:** one real proof, at a pace BSc students can follow. Source: Theorem 4.6, p. 10; proof pp. 15-16.
 
-**Theorem.** Replace atomic objects by strongly linearizable ones. Then for every strong adversary A′ on the new program there is a strong adversary A on the atomic program with equivalent results, for every sequence of coin flips.
+**Theorem (1 min, slide 24).** The slide is only a short reminder of slide 9, told in the direction of the proof: start with any strong adversary on the strongly linearizable object, and prove there is one on the atomic object with the same results. Stress what this implies: **the strongly linearizable object adds no power to the strong adversary.** In full: replace atomic objects by strongly linearizable ones. Then for every strong adversary A′ on the new program there is a strong adversary A on the atomic program with equivalent results, for every sequence of coin flips.
 
 **In words:** any attack with the strongly linearizable objects is also an attack with the atomic ones. So the implementation adds no power to the strong adversary. This is the goal from slide 9.
 
@@ -254,7 +255,7 @@ Read it as a game: you bring A′, I answer with A. A may depend on A′, but it
 
 **Proof, step 1: replay the attack (1 min).** Take the history H_c that A′ produces on coins c. Let A run the atomic operations in the order f(H_c). The results match, because f(H_c) is a linearization of H_c.
 
-**Step 2: what is left to check (1.5 min).** A must not cheat by using future coins. If c and d agree on the first k flips, A must behave the same up to flip k+1. On slide 26 this is a picture: draw A's run for coin 0 and for coin 1 as one track. It may split at the flip ✓, but not before it ✕.
+**Step 2: what is left to check (2 min).** A must be a strong adversary too. Slide 26 repeats slide 16 (0.5 min): a strong adversary sees each flip right away, but never a future one. The strip on top of slide 27 keeps that in view. So A must not cheat by using future coins. If c and d agree on the first k flips, A must behave the same up to flip k+1. On slide 27 this is a picture: draw A's run for coin 0 and for coin 1 as one track. It may split at the flip ✓, but not before it ✕.
 
 **Step 3: the catch (3 min).** f may place the *flip itself* too late (example on pp. 10-11). Draw the run first: operation a has finished, and b and d are still running when the coin is flipped. (In the paper they belong to r, p and q.) The slide shows it like slide 21, as a history: inv b, inv d, inv a, resp a, **flip**, resp b, resp d. Before the flip, only a has both its invocation and its response.
 
@@ -263,9 +264,9 @@ Read it as a game: you bring A′, I answer with A. A may depend on A′, but it
 | 0 | a, b, d, **flip** |
 | 1 | a, **flip**, d, b |
 
-Property (P) holds, but the track splits right after a, before the flip: the bad picture from slide 26. A would need to know the coin before flipping it. **Lemma 4.8:** we can always move each flip to the earliest legal place. Then, whenever an operation comes immediately before a flip in the order, it had really finished before that flip. State this and skip the proof. On slide 27 the two flips slide left until they meet right after a: past b and d, which were still running, but not past a, which had finished. Now the track splits at the flip.
+Property (P) holds, but the track splits right after a, before the flip: the bad picture from slide 27. A would need to know the coin before flipping it. **Lemma 4.8:** we can always move each flip to the earliest legal place. Then, whenever an operation comes immediately before a flip in the order, it had really finished before that flip. State this and skip the proof. On slide 28 the two flips slide left until they meet right after a: past b and d, which were still running, but not past a, which had finished. Now the track splits at the flip.
 
-**Step 4: finish (1.5 min) [condensed from the paper].** Show it as a picture on slide 28. Backup slide B7 has the same proof line by line. Let G be the run up to just before flip k+1. It is the same for c and d. The slide draws the run as a history again, with G in a frame, and asks one question: where does f(G) end? Before the last operation is too short, after the flip is too long, so it ends right at the flip. Then the two orders close into one track.
+**Step 4: finish (1.5 min) [condensed from the paper].** Show it as a picture on slide 29. Backup slide B7 has the same proof line by line. Let G be the run up to just before flip k+1. It is the same for c and d. The slide draws the run as a history again, with G in a frame, and asks one question: where does f(G) end? Before the last operation is too short, after the flip is too long, so it ends right at the flip. Then the two orders close into one track.
 - By (P), f(G) is a prefix of both orders.
 - By the lemma, the operation immediately before the flip had finished, so it is in f(G).
 - The flip has not started, so it is not in f(G).
@@ -301,7 +302,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 > f(G) = the shortest prefix of L_c that contains every operation completed in G.
 
-1. **f(G) is a linearization of G** (slide 34; Claim 4.4, p. 9). It has everything that finished in G, by definition. It keeps the real-time order, because L_c does. And everything in it has started in G: suppose some y has not. f(G) is the *shortest* prefix, so it ends with some z that finished in G. Then z finished before y started, so L_c must have z before y. Contradiction.
+1. **f(G) is a linearization of G** (slide 35; Claim 4.4, p. 9). It has everything that finished in G, by definition. It keeps the real-time order, because L_c does. And everything in it has started in G: suppose some y has not. f(G) is the *shortest* prefix, so it ends with some z that finished in G. Then z finished before y started, so L_c must have z before y. Contradiction.
 2. **Prefixes are preserved.** A longer G has more completed operations, so it gives a longer prefix of the same L_c.
 3. **It does not depend on which future we pick.** Suppose G fits both coins c and d, which first differ at flip k+1. That flip has not responded in G, so nothing in f(G) comes after it. Before that flip, L_c and L_d agree, because the atomic adversary is strong.
 
@@ -319,7 +320,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 **Rule of thumb:** it passes if, when a step executes, you already know whether it is the operation's linearization point. A fixed line of code is the simplest case.
 
-**Proof (1.5 min, slide 39) [ours, from section 4.7].** Let f(H) be the operations of H, sorted by the moment they take effect.
+**Proof (1.5 min, slide 40) [ours, from section 4.7].** Let f(H) be the operations of H, sorted by the moment they take effect.
 - **(L)** These moments are linearization points, so f(H) is a linearization of H.
 - **(P)** Cut the run at G. Every moment before the cut is already known, and later ones are sorted behind them. So f(G) is a prefix of f(H). ∎
 
@@ -337,7 +338,7 @@ This covers code in a lock, and the LL/SC counter in block 12.
 
 **Avoid:** the paper also lists LazyList as passing. Its `contains` method has no fixed linearization point, so a sharp listener may challenge that. Use FineList if you need a name. [ours]
 
-**Cut first:** the proof on slide 39 (say "sort by the dots, and later dots go to the end"), then composability.
+**Cut first:** the proof on slide 40 (say "sort by the dots, and later dots go to the end"), then composability.
 
 ## 11. The counter game, atomic case (8 min)
 
@@ -401,7 +402,7 @@ k is about √n, and at most k+1 processes were ever active at once, so the cap 
 
 **The line to land:** this counter *is* strongly linearizable, because a successful SC is its linearization point. It still fails. So strong linearizability does not help against weak adversaries.
 
-**Explain the surprise right away (1 min, slide 49).** Person 1 said a strongly linearizable object adds no power to the *strong* adversary. That still holds, because it gains nothing *compared to atomic counters*. The adversary here is weak:
+**Explain the surprise right away (1 min, slide 50).** Person 1 said a strongly linearizable object adds no power to the *strong* adversary. That still holds, because it gains nothing *compared to atomic counters*. The adversary here is weak:
 
 | Adversary | Atomic counters | Implemented counters | Gain |
 |---|---|---|---|
@@ -436,7 +437,7 @@ Implementing the counter hands the weak adversary the pause that the strong one 
 
 If counters are built from read, write and LL/SC, no correctness condition can save us. *Any* condition that some natural LL/SC counter satisfies is met by a counter that still fails.
 
-**Intuition:** it is the gap from slide 49, now for every natural counter of this kind.
+**Intuition:** it is the gap from slide 50, now for every natural counter of this kind.
 
 **Likely questions:**
 - *Can LL/SC even build such counters?* Yes, even wait-free ones (pp. 23-24). That is what makes the result surprising: the counters exist, but none of them is safe.
@@ -474,11 +475,11 @@ Nothing on the slides is false, but the proofs take shortcuts. This is what a sh
 
 | Slide | Shortcut | The full story |
 |---|---|---|
-| 28, B7 | All objects are treated as one | Allowed by locality (slide 37). If nothing comes before the flip, line 3 on B7 isn't needed |
-| 34 | We don't check that the results are right | They are: f(G) is the start of a legal sequential run. If nothing has finished in G, f(G) is empty |
-| 39 | One moment per operation, on one of its own steps | There are more general cases, such as one step that decides for several operations (section 4.7) |
-| 43 | One fixed situation just before p's flip | Average over all of them. Rounds above the cap score 0, so they only lower the average |
-| 54 | ≳ instead of ≥ | Sometimes the line is too long and breaks the cap, and the round scores 0. The chance of that goes to 0 as n grows (section 5.2) |
+| 29, B7 | All objects are treated as one | Allowed by locality (slide 38). If nothing comes before the flip, line 3 on B7 isn't needed |
+| 35 | We don't check that the results are right | They are: f(G) is the start of a legal sequential run. If nothing has finished in G, f(G) is empty |
+| 40 | One moment per operation, on one of its own steps | There are more general cases, such as one step that decides for several operations (section 4.7) |
+| 44 | One fixed situation just before p's flip | Average over all of them. Rounds above the cap score 0, so they only lower the average |
+| 55 | ≳ instead of ≥ | Sometimes the line is too long and breaks the cap, and the round scores 0. The chance of that goes to 0 as n grows (section 5.2) |
 | B5 | Two objects, finite runs | The paper covers any number of objects, and infinite runs (pp. 13-15) |
 | B8 | Runs agree "up to flip k+1" | In the paper this includes starting that flip, but not its result (p. 7) |
 | B9 | All objects are swapped at once | The paper lets you swap only some. It compares the runs after removing the steps inside the operations |
