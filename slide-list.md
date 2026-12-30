@@ -40,7 +40,7 @@ Without a number: the introduction (1-3), the recap (37-38) and the summary (66-
 | 1.5√n | the cap: the most people allowed inside (the paper's K, with δ = 0.5) |
 | ∎ | end of a proof |
 
-The second half (slides 37 to 67) uses only p, G, f(G), n and √n. Everything else is in words: "the line" instead of k, "the group" instead of g, "score" instead of x. The letters are in [talk-outline.md](talk-outline.md) and on the backup slides.
+The second half (slides 37 to 67) uses only p, G, f, f(G), n and √n, plus names for things you can see: operations a, b, d and writers A to E. Everything else is in words: "the line" instead of k, "the group" instead of g, "score" instead of x. The letters are in [talk-outline.md](talk-outline.md) and on the backup slides.
 
 **How the math is typeset.** Formulas are MathML, which the browser draws itself, in one math font (Noto Sans Math) stored inside `presentation.html`. No internet is needed.
 
