@@ -46,7 +46,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 **The first example, live [ours] (1.5 min, slide 5):** the class bets on a coin while it is in the air. If they're wrong, the bookkeeper counts the bet as *before* the flip, and they lose. If they're right, the bookkeeper counts it as *after* the flip: too late, no bet. They never win.
 - The bet is an operation in progress. It overlaps the flip, so both orders are legal.
-- The bookkeeper is the scheduler.
+- The bookkeeper is the scheduler, so the adversary. The last click puts these names on the slide: the bet is an operation, the coin is a flip in the algorithm, the bookkeeper is the adversary.
 - Linearizability checks that each round is legal. It doesn't check that the order was fixed before the flip.
 - The chance to win is 1/2 in a fair game, and 0 here.
 
