@@ -301,7 +301,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 Slides 40 to 42 say this without the symbols: "history" for H_c and "atomic run" for L_c. Slide 40 writes the history as invocations and responses, as on slide 25, so the class can see what has finished in G: an operation with both its boxes.
 
 1. **f(G) is a linearization of G** (slide 41; Claim 4.4, p. 9). It has everything that finished in G, by definition. It keeps the real-time order, because L_c does. And everything in it has started in G: suppose some y has not. f(G) is the *shortest* prefix, so it ends with some z that finished in G. Then z finished before y started, so L_c must have z before y. Contradiction.
-2. **Prefixes are preserved.** A longer G has more completed operations, so it gives a longer prefix of the same L_c.
+2. **Prefixes are preserved.** A longer G has more completed operations, so it gives a longer prefix of the same L_c. Slide 40 shows it: G slides across the history one event at a time, and f(G) stays the same or grows at the end.
 3. **It does not depend on which future we pick.** Suppose G fits both coins c and d, which first differ at flip k+1. That flip has not responded in G, so nothing in f(G) comes after it. Before that flip, L_c and L_d agree, because the atomic adversary is strong.
 
 **Likely question:** *So every implementation that isn't strongly linearizable breaks some algorithm?* Be careful. The theorem is about the histories of one algorithm with one adversary. A particular algorithm can still be fine with a merely linearizable object.
