@@ -8,7 +8,7 @@ The talk has nine numbered sections, listed on slide 3. Each section opens with 
 
 | Section | Slides | | Section | Slides |
 |---|---|---|---|---|
-| 1 A rigged bet | 4-6 | | 6 Why it is enough | 30-37 |
+| 1 A rigged game | 4-6 | | 6 Why it is enough | 30-37 |
 | 2 The model | 7-11 | | 7 Why it is needed | 40-45 |
 | 3 What an adversary can do | 12-19 | | 8 Who passes, who fails | 46-50 |
 | 4 The snapshot attack | 20-23 | | 9 A case with no fix | 51-66 |
@@ -67,15 +67,15 @@ They come back throughout, so the class learns each picture once.
 
 # Person 1: the strong adversary
 
-## Introduction, and section 1: a rigged bet (5.5 min)
+## Introduction, and section 1: a rigged game (5.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
 | 1 | Linearizable Implementations Do Not Suffice for Randomized Distributed Computation | The authors, and both speakers with the half each one presents. A button jumps to slide 38, the start of Almog's half, and restarts the timer | 1 |
 | 2 | Most papers build an object. This one shows a limit, and a fix | Most papers so far: an implementation, and a proof that it is linearizable. Build: this paper's impossibility ✕; its mitigation (lock) | 1.5 |
-| 3 | Today: a rigged bet, a fix, and a case with no fix | The nine sections of the talk, under three pictures: the problem (coin), the fix (lock) and its limits (crossed-out lock). Build, five clicks: sections 1 to 4, one after another; the fix; sections 5 and 6, the first half; its limits; sections 7 to 9, the second half | 1 |
-| 4 | A rigged bet | **Section 1 opens.** A blue panel with the number, the question "Every round is legal. Can the game still be rigged?", and a small copy of the map from slide 3 with 1 highlighted | 0 |
-| 5 | Every round is legal, so why do you never win? | **Live:** the class bets on a coin (H or T) and never wins. The bookkeeper's book shows each round as two boxes in order: a wrong bet is written before the coin, a right one after it. Build: the bookkeeper sees the coin, and then picks the order; the chance to win is 0, not 1/2; what it stands for: the bet is an operation, the coin is a flip in the algorithm, the bookkeeper is the adversary **[ours]** | 1.5 |
+| 3 | Today: a rigged game, a fix, and a case with no fix | The nine sections of the talk, under three pictures: the problem (coin), the fix (lock) and its limits (crossed-out lock). Build, five clicks: sections 1 to 4, one after another; the fix; sections 5 and 6, the first half; its limits; sections 7 to 9, the second half | 1 |
+| 4 | A rigged game | **Section 1 opens.** A blue panel with the number, the question "Every round is legal. Can the game still be rigged?", and a small copy of the map from slide 3 with 1 highlighted | 0 |
+| 5 | Every round is legal, so why do you never win? | **Live:** rock, paper, scissors (K, P, X) against an opponent who plays a moment late, so the class always loses. Build: the same in slow motion, the opponent starts in time, sees your hand, then picks; the chance to win is 0, not 1/3; what it stands for: your hand is a coin flip, their hand is an operation that is still running **[ours]** | 1.5 |
 | 6 | Linearizability preserves what can happen, not how likely it is | Only this sentence | 0.5 |
 
 ## Section 2: the model (5 min)

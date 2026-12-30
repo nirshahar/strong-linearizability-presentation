@@ -17,7 +17,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 | Section | Person 1: the strong adversary | Min | Section | Person 2: limits and the weak adversary | Min |
 |---|---|---|---|---|---|
-| 1 | Introduction, and a rigged bet | 5.5 | | Recap | 2.5 |
+| 1 | Introduction, and a rigged game | 5.5 | | Recap | 2.5 |
 | 2 | The model: object, algorithm, adversary | 5 | 7 | Why it is needed | 8 |
 | 3 | What an adversary can do: the register | 11 | 8 | Who passes, who fails | 6.5 |
 | 3 | The kinds of adversaries | 2.5 | 9 | A case with no fix: atomic counters | 8 |
@@ -30,7 +30,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 # Person 1: the strong adversary
 
-## Introduction, and section 1: a rigged bet (5.5 min)
+## Introduction, and section 1: a rigged game (5.5 min)
 
 **Goal:** everyone knows what kind of paper this is, what the talk covers, and why randomness is a problem, before any definition.
 
@@ -42,13 +42,13 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 - *Is there an actual lower bound?* Yes, in the second half: Ω(√n) for a weak adversary, compared to a constant with atomic counters (Theorem 5.3).
 - *Was this the first paper to notice the problem?* It presents strong linearizability as a new condition and cites nobody who noticed the problem earlier, but it never says outright that it was first. Say exactly that. Backup slide B6 shows the earlier work: linearizability (Herlihy and Wing, 1990) and snapshots (1993) on one side, adversary models (Chor, Israeli and Li, 1987; Abrahamson, 1988) on the other.
 
-**Contents (1 min, slide 3).** The slide lists the nine sections of the talk in three parts: the problem, the fix, its limits. First half: a rigged bet, the model, what an adversary can do, the snapshot attack (the problem), then strong linearizability and why it is enough (the fix). Second half: why it is needed, who passes and who fails, and a case with no fix (its limits). Each part comes in two clicks, first the picture and then its sections. It is only a map, so click quickly and don't explain the words yet.
+**Contents (1 min, slide 3).** The slide lists the nine sections of the talk in three parts: the problem, the fix, its limits. First half: a rigged game, the model, what an adversary can do, the snapshot attack (the problem), then strong linearizability and why it is enough (the fix). Second half: why it is needed, who passes and who fails, and a case with no fix (its limits). Each part comes in two clicks, first the picture and then its sections. It is only a map, so click quickly and don't explain the words yet.
 
-**The first example, live [ours] (1.5 min, slide 5):** the class bets on a coin while it is in the air. If they're wrong, the bookkeeper counts the bet as *before* the flip, and they lose. If they're right, the bookkeeper counts it as *after* the flip: too late, no bet. They never win.
-- The bet is an operation in progress. It overlaps the flip, so both orders are legal.
-- The bookkeeper is the scheduler, so the adversary. The last click puts these names on the slide: the bet is an operation, the coin is a flip in the algorithm, the bookkeeper is the adversary.
-- Linearizability checks that each round is legal. It doesn't check that the order was fixed before the flip.
-- The chance to win is 1/2 in a fair game, and 0 here.
+**The first example, live [ours] (1.5 min, slide 5):** rock, paper, scissors against an opponent who shows their hand a moment late. They see your hand and pick the one that beats it, so you never win.
+- Every single round is legal: a fair opponent could have played the same hands.
+- The opponent's move started in time, but it was decided after your hand was out.
+- The chance to win is 1/3 against a fair opponent, and 0 here.
+- In the talk, your hand is a coin flip and their hand is an operation that is still running. Whoever lets it finish late is the adversary.
 
 **Then say the message (0.5 min, slide 6):** linearizability preserves what can happen, not how likely it is.
 
