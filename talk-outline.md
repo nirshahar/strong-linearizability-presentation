@@ -255,7 +255,7 @@ The coin may choose what is added. It can't change what is already there. The sl
 
 Read it as a game: you bring A′, I answer with A. A may depend on A′, but it must be strong too.
 
-**Proof, step 1: replay the attack (1 min).** Take the history H_c that A′ produces on coins c. Let A run the atomic operations in the order f(H_c). The results match, because f(H_c) is a linearization of H_c.
+**Proof, step 1: replay the attack (1 min).** Take the history H_c that A′ produces on coins c. Let A run the atomic operations in the order f(H_c). The results match, because f(H_c) is a linearization of H_c. Slide 32 shows this without the symbols: f picks one moment for each operation, and A runs them in that order.
 
 **Step 2: what is left to check (2 min).** A must be a strong adversary too. Slide 33 repeats slide 19 (0.5 min): a strong adversary sees each flip right away, but never a future one. The strip on top of slide 34 keeps that in view. So A must not cheat by using future coins. If c and d agree on the first k flips, A must behave the same up to flip k+1. On slide 34 this is a picture: draw A's run for coin 0 and for coin 1 as one track. It may split at the flip ✓, but not before it ✕.
 
