@@ -302,6 +302,8 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 > f(G) = the shortest prefix of L_c that contains every operation completed in G.
 
+Slide 41 writes H_c as invocations and responses, as on slide 26, so the class can see what has finished in G: an operation with both its boxes.
+
 1. **f(G) is a linearization of G** (slide 42; Claim 4.4, p. 9). It has everything that finished in G, by definition. It keeps the real-time order, because L_c does. And everything in it has started in G: suppose some y has not. f(G) is the *shortest* prefix, so it ends with some z that finished in G. Then z finished before y started, so L_c must have z before y. Contradiction.
 2. **Prefixes are preserved.** A longer G has more completed operations, so it gives a longer prefix of the same L_c.
 3. **It does not depend on which future we pick.** Suppose G fits both coins c and d, which first differ at flip k+1. That flip has not responded in G, so nothing in f(G) comes after it. Before that flip, L_c and L_d agree, because the atomic adversary is strong.

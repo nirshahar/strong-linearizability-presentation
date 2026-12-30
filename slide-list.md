@@ -156,7 +156,7 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 39 | Why it is needed | **Section 7 opens.** A blue panel with the number, the question "Could a weaker condition do the same job?", and a small copy of the map from slide 3 with 7 highlighted | 0 |
 | 40 | The other way: no gain means strongly linearizable runs | The claim of slide 30 the other way round, as two boxes: one strong adversary with plain linearizable objects, matched by some strong adversary with atomic ones, the same results for all coins. Build: then these runs are strongly linearizable | 2 |
-| 41 | Build f from the matching atomic run | A run on the timelines of p, q and r, and its matching atomic order, with f(G) boxed. Build: G grows, and f(G) grows at the end | 2 |
+| 41 | Build f from the matching atomic run | The implemented run on the timelines of p, q and r. Build: **animated**, as on slide 26, each start and end drops into the history H_c; the matching atomic run L_c and the rule for f; a prefix G in a frame, where only a has finished, so f(G) is b, a; a longer G, and f(G) grows at the end | 2 |
 | 42 | Proof: f(G) is a linearization of G | **Proof.** Three things to check. Build: the third one by contradiction, on a small timeline | 1.5 |
 | 43 | It doesn't matter which future we pick | Tree with two futures. Build: the same f(G) boxed in both | 1.5 |
 | 44 | The theorem looks at one algorithm at a time | A grid of algorithms, all broken ✕. Build: one algorithm with one adversary ✓ | 1 |
