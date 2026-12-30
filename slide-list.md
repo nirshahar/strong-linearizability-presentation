@@ -161,8 +161,8 @@ They come back throughout, so the class learns each picture once.
 |---|---|---|---|
 | 38 | Why it is needed | **Section 6 opens.** A blue panel with the number, the question "Could a weaker condition do the same job?", and a small copy of the map from slide 3 with 6 highlighted | 0 |
 | 39 | The other way: no gain means strongly linearizable runs | The claim of slide 29 the other way round, as two boxes: one strong adversary with plain linearizable objects, matched by some strong adversary with atomic ones, the same results for all coins. Build: then these runs are strongly linearizable | 2 |
-| 40 | Build f from the matching atomic run | The implemented run as three timelines. Build, seven clicks: **animated**, as on slide 25, each start and end drops into the history; the matching atomic run; then **animated**, a frame, the prefix G, slides across the history, and a second frame shows f(G) in the atomic run: nothing finished, f(G) is empty; a finished, f(G) is b, a; d started, no change; b finished, no change; d finished, f(G) grows at the end | 2 |
-| 41 | Proof: f(G) is a linearization of G | **Proof.** Three things to check. Build: the third one by contradiction, on a small timeline with two operations, "last" and "new" | 1.5 |
+| 40 | Build f from the matching atomic run | The implemented run as three timelines. Build, seven clicks: **animated**, as on slide 25, each start and end drops into the history; the matching atomic run; then **animated**, a frame, the prefix G, slides across the history, and a second frame shows f(G) in the atomic run: nothing finished, f(G) is empty; a finished, f(G) is b, a; d started, no change; b finished, no change; d finished, f(G) grows at the end | 2.5 |
+| 41 | f(G) is the atomic run, cut at the right place | The construction in one picture, with the example from slide 40: the atomic run b, a, d, and under each box what it is doing in G: still running, finished ✓, not started yet. Build: a cut after the last finished one, and f(G) is what is left of it; one line on why it works, "The start of a legal order is still a legal order" | 1 |
 | 42 | It doesn't matter which future we pick | Tree with two futures. Build: the same f(G) boxed in both | 1.5 |
 | 43 | The theorem looks at one algorithm at a time | A grid of algorithms, all broken ✕. Build: one algorithm with one adversary ✓ | 1 |
 
@@ -254,7 +254,7 @@ Show these only if someone asks.
 | 1 | Slide 23: skip it, and say "back to the register game" on slide 24 | 0.5 min |
 | 1 | Slide 31: skip it, the strip on slide 32 says the same | 0.5 min |
 | 1 | Slide 33: show the picture, and give the lemma in one sentence | about 2 min |
-| 2 | Slide 41: do the first two checks, and say the third is a short contradiction | about 1 min |
+| 2 | Slide 41: skip it, and say "cut after the last finished one" on slide 40 | 1 min |
 | 2 | Slide 42: skip, and say it in one sentence on slide 40 | 1 min |
 | 2 | Slide 47: say "sort by the dots, and later dots go to the end" | about 1 min |
 | 2 | Slide 61: say "a symmetry argument gives half the group size" | about 2 min |

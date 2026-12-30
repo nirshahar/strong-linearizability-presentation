@@ -300,7 +300,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 Slides 40 to 42 say this without the symbols: "history" for H_c and "atomic run" for L_c. Slide 40 writes the history as invocations and responses, as on slide 25, so the class can see what has finished in G: an operation with both its boxes.
 
-1. **f(G) is a linearization of G** (slide 41; Claim 4.4, p. 9). It has everything that finished in G, by definition. It keeps the real-time order, because L_c does. And everything in it has started in G: suppose some y has not. f(G) is the *shortest* prefix, so it ends with some z that finished in G. Then z finished before y started, so L_c must have z before y. Contradiction.
+1. **f(G) is a linearization of G** (slide 41; Claim 4.4, p. 9). The slide shows only the construction: cut the atomic run after the last operation that finished in G. Say why it works in three short sentences: everything that finished is in, whatever has not started comes later and is out, and the start of a legal order is legal. The full argument, only if someone asks: f(G) has everything that finished in G, by definition. It keeps the real-time order, because L_c does. And everything in it has started in G: suppose some y has not. f(G) is the *shortest* prefix, so it ends with some z that finished in G. Then z finished before y started, so L_c must have z before y. Contradiction.
 2. **Prefixes are preserved.** A longer G has more completed operations, so it gives a longer prefix of the same L_c. Slide 40 shows it: G slides across the history one event at a time, and f(G) stays the same or grows at the end.
 3. **It does not depend on which future we pick.** Suppose G fits both coins c and d, which first differ at flip k+1. That flip has not responded in G, so nothing in f(G) comes after it. Before that flip, L_c and L_d agree, because the atomic adversary is strong.
 
@@ -485,7 +485,7 @@ Nothing on the slides is false, but the proofs take shortcuts. This is what a sh
 | Slide | Shortcut | The full story |
 |---|---|---|
 | 34, B7 | All objects are treated as one | Allowed by locality (slide 45). If nothing comes before the flip, line 3 on B7 isn't needed |
-| 41 | We don't check that the results are right | They are: f(G) is the start of a legal sequential run. If nothing has finished in G, f(G) is empty |
+| 41 | The slide shows how f(G) is built, not the proof that it is a linearization of G | Claim 4.4 (p. 9). The results are right too: f(G) is the start of a legal sequential run. If nothing has finished in G, f(G) is empty |
 | 47 | One moment per operation, on one of its own steps | There are more general cases, such as one step that decides for several operations (section 4.7) |
 | 52 | One fixed situation just before p's flip | Average over all of them. Rounds above the cap score 0, so they only lower the average |
 | 51 to 64 | δ is fixed at 0.5, so the cap is 1.5√n and the atomic bound is 1.5 | The theorems hold for every δ > 0 |
