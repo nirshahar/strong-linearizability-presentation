@@ -15,22 +15,22 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 ## Overview
 
-| # | Person 1: the strong adversary | Min | # | Person 2: limits and the weak adversary | Min |
+| Section | Person 1: the strong adversary | Min | Section | Person 2: limits and the weak adversary | Min |
 |---|---|---|---|---|---|
-| 1 | Introduction and first example | 5.5 | 8 | Recap | 2.5 |
-| 2 | The model: object, algorithm, adversary | 5 | 9 | Strong linearizability is necessary | 8 |
-| 3 | What an adversary can do: the register | 11 | 10 | Locality, and who passes the test | 6.5 |
-| 4 | The kinds of adversaries | 2.5 | 11 | The counter game, atomic case | 8 |
-| 5 | Second counterexample: the snapshot | 4.5 | 12 | The counter game, implemented case | 17 |
-| 6 | Strong linearizability | 7.5 | 13 | Wrap-up | 3 |
-| 7 | It is sufficient | 9 | | | |
+| 1 | Introduction, and a rigged bet | 5.5 | | Recap | 2.5 |
+| 2 | The model: object, algorithm, adversary | 5 | 7 | Why it is needed | 8 |
+| 3 | What an adversary can do: the register | 11 | 8 | Who passes, who fails | 6.5 |
+| 3 | The kinds of adversaries | 2.5 | 9 | A case with no fix: atomic counters | 8 |
+| 4 | The snapshot attack | 4.5 | 9 | A case with no fix: implemented counters | 17 |
+| 5 | Strong linearizability | 7.5 | | Summary | 3 |
+| 6 | Why it is enough | 9 | | | |
 | | Questions | 5 | | Questions | 5 |
 
 ---
 
 # Person 1: the strong adversary
 
-## 1. Introduction and first example (5.5 min)
+## Introduction, and section 1: a rigged bet (5.5 min)
 
 **Goal:** everyone knows what kind of paper this is, what the talk covers, and why randomness is a problem, before any definition.
 
@@ -42,7 +42,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 - *Is there an actual lower bound?* Yes, in the second half: Ω(√n) for a weak adversary, compared to a constant with atomic counters (Theorem 5.3).
 - *Was this the first paper to notice the problem?* It presents strong linearizability as a new condition and cites nobody who noticed the problem earlier, but it never says outright that it was first. Say exactly that. Backup slide B6 shows the earlier work: linearizability (Herlihy and Wing, 1990) and snapshots (1993) on one side, adversary models (Chor, Israeli and Li, 1987; Abrahamson, 1988) on the other.
 
-**Contents (1 min, slide 3).** The slide has three parts: the problem, the fix, its limits. First half: example, model, two counterexamples, definition, theorem. Second half: the fix is needed, who passes, the checkout-line game, a case with no fix, summary. It is only a map, so don't explain the words yet.
+**Contents (1 min, slide 3).** The slide lists the nine sections of the talk in three parts: the problem, the fix, its limits. First half: example, model, two counterexamples, definition, theorem. Second half: the fix is needed, who passes, the checkout-line game, a case with no fix, summary. It is only a map, so don't explain the words yet.
 
 **The first example, live [ours] (1.5 min, slide 4):** the class bets on a coin while it is in the air. If they're wrong, the bookkeeper counts the bet as *before* the flip, and they lose. If they're right, the bookkeeper counts it as *after* the flip: too late, no bet. They never win.
 - The bet is an operation in progress. It overlaps the flip, so both orders are legal.
@@ -52,7 +52,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 **Then say the message (0.5 min, slide 5):** linearizability preserves what can happen, not how likely it is.
 
-## 2. The model (5 min)
+## Section 2: the model (5 min)
 
 **Goal:** the audience keeps three things apart, and knows which one is under attack. Source: section 3, pp. 5-6.
 
@@ -64,7 +64,7 @@ Golab, Higham, Woelfel (arXiv 1103.4690v2). Two speakers, 50 minutes each: 45 of
 
 In the paper, operations on base objects may or may not be atomic. In this talk they always are.
 
-**Reminder of linearizability (1 min, slide 7).** A register starting at 1, with `Write(2)` and an overlapping `Read`. The read may return 1 or 2, and both are legal. The same situation returns in block 3. The linearization point is the instant where an operation takes effect, and the rest of the talk is about *when* those points get decided.
+**Reminder of linearizability (1 min, slide 7).** A register starting at 1, with `Write(2)` and an overlapping `Read`. The read may return 1 or 2, and both are legal. The same situation returns in section 3. The linearization point is the instant where an operation takes effect, and the rest of the talk is about *when* those points get decided.
 
 **One word to settle:** "atomic" in this paper means the operation happens in one instant. Some textbooks use it for "linearizable"; this paper does not (footnote, p. 1).
 
@@ -82,7 +82,7 @@ In the paper, operations on base objects may or may not be atomic. In this talk 
 
 **Careful:** the last row is about the strong adversary only. With a weaker scheduler it can still fail, and that is the second half.
 
-## 3. What an adversary can do: the register (11 min)
+## Section 3: what an adversary can do, on a register (11 min)
 
 **Goal:** the audience plays the adversary, and sees the probabilities change with their own eyes. Source: p. 4.
 
@@ -132,7 +132,7 @@ The expected value is **1/2**, not 1. **Live:** slide 15 repeats this schedule 1
 - *Is this register really linearizable?* Yes. Returning 1 means the read counts as before `Write(2)`; returning 0 means it counts as after `Write(0)`. Both are legal.
 - *`Write(0)` is shorter than `Write(2)`; how is the schedule the same?* Reserve enough turns for the longer one. A finished process does nothing with its extra turns. [ours]
 
-## 4. The kinds of adversaries (2.5 min)
+## Section 3, continued: the kinds of adversaries (2.5 min)
 
 **Goal:** the audience can tell the three adversaries apart. Source: section 3, pp. 6-7.
 
@@ -157,7 +157,7 @@ This holds for all three. Strong adds nothing. Oblivious adds: A(c) is the same 
 
 **Plant this for Person 2:** "glued to the next *step*". When the object is implemented, a step is not the whole operation.
 
-## 5. Second counterexample: the snapshot (4.5 min)
+## Section 4: the snapshot attack (4.5 min)
 
 **Goal:** show that an object they all know has the same problem. Source: pp. 2-4.
 
@@ -189,7 +189,7 @@ All entries start at 0, and the adversary wants a small sum in p's scan.
 
 **Cut first:** the attack; say the three numbers instead (saves about 1.5 minutes).
 
-## 6. Strong linearizability (7.5 min)
+## Section 5: strong linearizability (7.5 min)
 
 **Goal:** the definition feels like the obvious fix. Source: Definition 4.1, p. 8.
 
@@ -237,7 +237,7 @@ The coin may choose what is added. It can't change what is already there. The sl
 
 **Likely question:** *May f(G) include an unfinished operation?* Yes. But once included, its position and its response are locked.
 
-## 7. It is sufficient (9 min)
+## Section 6: why it is enough (9 min)
 
 **Goal:** one real proof, at a pace BSc students can follow. Source: Theorem 4.6, p. 10; proof pp. 15-16.
 
@@ -282,7 +282,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 # Person 2: limits and the weak adversary
 
-## 8. Recap (2.5 min)
+## Recap (2.5 min)
 
 **Say:** Linearizable objects can change probabilities. Strong linearizability means the past is locked. With it, a strong adversary gains nothing. Two questions remain:
 1. Could a weaker condition do the same job?
@@ -290,7 +290,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 **Draw:** a branching tree: one locked past, two futures.
 
-## 9. Strong linearizability is necessary (8 min)
+## Section 7: why it is needed (8 min)
 
 **Goal:** answer question 1 with "no, in general". Source: Theorem 4.3, pp. 9-10.
 
@@ -310,7 +310,7 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 
 **Cut first:** show the formula for f and point 2, and only mention points 1 and 3.
 
-## 10. Locality, and who passes the test (6.5 min)
+## Section 8: who passes, who fails (6.5 min)
 
 **Goal:** the condition is usable in practice. Sources: Theorem 4.9 (p. 13), Theorem 4.13 (p. 18), section 4.7 (pp. 19-20).
 
@@ -324,11 +324,11 @@ Property (P) holds, but the track splits right after a, before the flip: the bad
 - **(L)** These moments are linearization points, so f(H) is a linearization of H.
 - **(P)** Cut the run at G. Every moment before the cut is already known, and later ones are sorted behind them. So f(G) is a prefix of f(H). ∎
 
-This covers code in a lock, and the LL/SC counter in block 12.
+This covers code in a lock, and the LL/SC counter in section 9.
 
 | Passes | Fails |
 |---|---|
-| Any sequential code inside a lock | Vidyasankar's register (block 3) |
+| Any sequential code inside a lock | Vidyasankar's register (section 3) |
 | Herlihy's universal construction | The snapshot of Afek et al. |
 | Fine-grained locked lists | The Herlihy-Wing queue |
 
@@ -340,7 +340,7 @@ This covers code in a lock, and the LL/SC counter in block 12.
 
 **Cut first:** the proof on slide 40 (say "sort by the dots, and later dots go to the end"), then composability.
 
-## 11. The counter game, atomic case (8 min)
+## Section 9: a case with no fix, atomic counters (8 min)
 
 **Goal:** set up the game and prove the easy half in full. Sources: Figure 4 (p. 24), Theorem 5.2 (p. 25).
 
@@ -369,7 +369,7 @@ return x
 
 **Pause on step 4:** it is the only place we used "atomic", and it is what breaks next.
 
-## 12. The counter game, implemented case (17 min)
+## Section 9, continued: implemented counters (17 min)
 
 **Goal:** main theorem 2. Give the concrete example first, then the general argument. Sources: Theorem 5.3 (p. 26), sketch on pp. 24-25, full proof on pp. 26-31.
 
@@ -447,7 +447,7 @@ If counters are built from read, write and LL/SC, no correctness condition can s
 
 **Cut first:** the lone-writers argument; just say "a symmetry argument gives half the group size" (saves about 2 minutes).
 
-## 13. Wrap-up (3 min)
+## Summary (3 min)
 
 | | Strong adversary | Weak adversary |
 |---|---|---|
@@ -466,8 +466,8 @@ If counters are built from read, write and LL/SC, no correctness condition can s
 # Agree on together
 
 - **One vocabulary:** "atomic" means instantaneous, "implemented" means many steps, and "locked" means fixed by strong linearizability.
-- **One picture:** the branching tree, introduced in block 7 and reused in blocks 8 and 9.
-- **Two promises:** Person 1 mentions locality (block 7), and Person 2 delivers it (block 10). Person 1 says "glued to the next step" (block 4), and Person 2 uses it (blocks 11 and 12).
+- **One picture:** the branching tree, introduced in section 6 and reused in the recap and in section 7.
+- **Two promises:** Person 1 mentions locality (section 6), and Person 2 delivers it (section 8). Person 1 says "glued to the next step" (section 3), and Person 2 uses it (section 9).
 
 # What the proofs simplify
 

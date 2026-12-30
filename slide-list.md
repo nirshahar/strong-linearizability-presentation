@@ -1,6 +1,20 @@
 # Slide list
 
-58 slides: 30 for Person 1 and 28 for Person 2, plus 9 backups. The slides are in [presentation.html](presentation.html). Slides 4, 11, 15 and 49 are **live**: the class plays on them. The slides are mostly pictures. Everything the presenter needs for a slide is behind the small **i** button in its bottom-right corner (or press I): the sentence to land, what each click shows, what to say and stress, likely questions with answers, what is simplified, what to cut if late, the source pages and the bridge to the next slide. The same notes, with a timer, open in a second window with S. Use I to rehearse; during the talk use S on your own screen, because the I panel shows on the projector if you mirror. The older versions are [before-new-opening/](before-new-opening/presentation.html) (this deck before the first half was reordered, with its own slide list and outline), [before-notes-button/](before-notes-button/presentation.html) (the same slides before the notes button, with the shorter notes), [before-design-fixes/](before-design-fixes/presentation.html) (this deck before the projector and emphasis fixes), [before-proofs/](before-proofs/presentation.html) (the same talk without the proofs, with its own slide list and outline), [presentation-more-text.html](presentation-more-text.html) (more text on the slides) and [presentation-slides-only.html](presentation-slides-only.html) (no live slides, no introduction). Their slides have other numbers, so go by the title. The last two don't have the corrections made after the critique. What to say, likely questions and sources are in [talk-outline.md](talk-outline.md), under the same block numbers.
+58 slides: 30 for Person 1 and 28 for Person 2, plus 9 backups. The slides are in [presentation.html](presentation.html). Slides 4, 11, 15 and 49 are **live**: the class plays on them. The slides are mostly pictures. Everything the presenter needs for a slide is behind the small **i** button in its bottom-right corner (or press I): the sentence to land, what each click shows, what to say and stress, likely questions with answers, what is simplified, what to cut if late, the source pages and the bridge to the next slide. The same notes, with a timer, open in a second window with S. Use I to rehearse; during the talk use S on your own screen, because the I panel shows on the projector if you mirror. The older versions are [before-new-opening/](before-new-opening/presentation.html) (this deck before the first half was reordered, with its own slide list and outline), [before-notes-button/](before-notes-button/presentation.html) (the same slides before the notes button, with the shorter notes), [before-design-fixes/](before-design-fixes/presentation.html) (this deck before the projector and emphasis fixes), [before-proofs/](before-proofs/presentation.html) (the same talk without the proofs, with its own slide list and outline), [presentation-more-text.html](presentation-more-text.html) (more text on the slides) and [presentation-slides-only.html](presentation-slides-only.html) (no live slides, no introduction). Their slides have other numbers, so go by the title. The last two don't have the corrections made after the critique. What to say, likely questions and sources are in [talk-outline.md](talk-outline.md), under the same section headings.
+
+## Sections
+
+The talk has nine numbered sections, listed on slide 3. The number and name are at the bottom left of every slide, and a small blue label above the title marks the first slide of each section.
+
+| Section | Slides | | Section | Slides |
+|---|---|---|---|---|
+| 1 A rigged bet | 4-5 | | 6 Why it is enough | 24-30 |
+| 2 The model | 6-9 | | 7 Why it is needed | 33-37 |
+| 3 What an adversary can do | 10-16 | | 8 Who passes, who fails | 38-41 |
+| 4 The snapshot attack | 17-19 | | 9 A case with no fix | 42-56 |
+| 5 Strong linearizability | 20-23 | | | |
+
+Without a number: the introduction (1-3), the recap (31-32) and the summary (57-58).
 
 **How to read it**
 - The **title** is the sentence the audience should remember from that slide.
@@ -47,17 +61,17 @@ They come back throughout, so the class learns each picture once.
 
 # Person 1: the strong adversary
 
-## Block 1: introduction and first example (5.5 min)
+## Introduction, and section 1: a rigged bet (5.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
 | 1 | Linearizable Implementations Do Not Suffice for Randomized Distributed Computation | The authors, and both speakers with the half each one presents. A button jumps to slide 31, the start of Almog's half, and restarts the timer | 1 |
 | 2 | Most papers build an object. This one shows a limit, and a fix | Most papers so far: an implementation, and a proof that it is linearizable. Build: this paper's impossibility ✕; its mitigation (lock) | 1.5 |
-| 3 | Today: a rigged bet, a fix, and a case with no fix | Three pictures with a few words under each. First half: the problem (coin), with a rigged bet, the model, and attacks on a register and a snapshot; the fix (lock), with strong linearizability and why it is enough. Build: second half, its limits (crossed-out lock), with that it is also needed, who passes and who fails, and a case with no fix | 1 |
+| 3 | Today: a rigged bet, a fix, and a case with no fix | The nine sections of the talk, under three pictures. First half: the problem (coin), sections 1 to 4; the fix (lock), sections 5 and 6. Build: second half, its limits (crossed-out lock), sections 7 to 9 | 1 |
 | 4 | Every round is legal, so why do you never win? | **Live:** the class bets on a coin (H or T) and never wins. Build: both orders are legal, and the bookkeeper picks after the coin; the chance to win is 0, not 1/2 **[ours]** | 1.5 |
 | 5 | Linearizability preserves what can happen, not how likely it is | Only this sentence | 0.5 |
 
-## Block 2: the model (5 min)
+## Section 2: the model (5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -66,7 +80,7 @@ They come back throughout, so the class learns each picture once.
 | 8 | From judging the object to judging the algorithm | Until now: only the object, "is it linearizable?" ✓. Build: today, the whole stack, "can the scheduler attack the algorithm?" | 1 |
 | 9 | The goal: the swap adds no new attacks | The algorithm on an atomic object, with the attacks our proof covers. Build: on a linearizable one, plus a new attack ✕; on a strongly linearizable one, no new attack ✓; an arrow back, "any attack here is also an attack here, so the swap gives the strong adversary no extra power" | 1.5 |
 
-## Block 3: what an adversary can do (11 min)
+## Section 3: what an adversary can do, on a register (11 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -84,13 +98,13 @@ They come back throughout, so the class learns each picture once.
 4. Left, c = 0: bits 1 0 1. Right, c = 2: bits 0 0 1.
 5. p scans down and checks A[0]. Left returns **0**, right returns **1**.
 
-## Block 4: the kinds of adversaries (2.5 min)
+## Section 3, continued: the kinds of adversaries (2.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
 | 16 | Adversaries differ in when they see the coin | Where the eye sits on the timeline. Strong: right away. Build: oblivious, never; weak, one step later, after p's own step; offline, in advance: the eye is before the coin | 2.5 |
 
-## Block 5: the second counterexample, a snapshot (4.5 min)
+## Section 4: the snapshot attack (4.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -98,7 +112,7 @@ They come back throughout, so the class learns each picture once.
 | 18 | Reminder: a real scan can end in two ways | Collect: read the entries one by one. Build: a scan collects until two in a row match, and returns its own collect; an update scans first, then writes and saves that scan; so a scan can also end when r changed twice, and borrow the scan that r saved | 1.5 |
 | 19 | Snapshot attack: the coin picks the scan | Timeline of the attack. Build: coin 1, r writes before the last collect, gives 2; coin −1, r writes after it, gives −6; the average −2 on the axis | 2 |
 
-## Block 6: strong linearizability (7.5 min)
+## Section 5: strong linearizability (7.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -107,7 +121,7 @@ They come back throughout, so the class learns each picture once.
 | 22 | Strong linearizability: the future only adds to the end | The run from slide 21, cut just before the flip: the prefix G in a frame. Build: **animated**, f linearizes G and locks it 🔒 (Read is still open: left out for now); **animated**, c = 0, the new events drop into the history H; **animated**, f linearizes H, and they are only added after f(G); the definition, (L) and (P) | 2 |
 | 23 | Our register fails the test: no f(G) fits both coins | The same picture as slide 20, with the prefix G marked: f(G) is fixed now, before the flip, and must contain Write(2). Build: c = 0, f(G) in a frame at the start of the only legal order, it starts with Write(2); c = 2, f(G) starts with Read→1; ≠, and ✕ one f(G) can't start with both, so it is not strongly linearizable **[ours]** | 2.5 |
 
-## Block 7: it is sufficient (9 min)
+## Section 6: why it is enough (9 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -123,14 +137,14 @@ They come back throughout, so the class learns each picture once.
 
 # Person 2: limits and the weak adversary
 
-## Block 8: recap (2.5 min)
+## Recap (2.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
 | 31 | Recap: lock the past before the coin is flipped | Tree with a lock before the coin. Build: the strong adversary gains nothing | 1.5 |
 | 32 | Two questions are left | A lock and a smaller lock: a weaker condition? Build: an eye and a smaller eye: a weaker adversary? | 1 |
 
-## Block 9: it is necessary (8 min)
+## Section 7: why it is needed (8 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -140,7 +154,7 @@ They come back throughout, so the class learns each picture once.
 | 36 | It doesn't matter which future we pick | Tree with two futures. Build: the same f(G) boxed in both | 1.5 |
 | 37 | The theorem looks at one algorithm at a time | A grid of algorithms, all broken ✕. Build: one algorithm with one adversary ✓ | 1 |
 
-## Block 10: locality, and who passes the test (6.5 min)
+## Section 8: who passes, who fails (6.5 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -149,7 +163,7 @@ They come back throughout, so the class learns each picture once.
 | 40 | Proof: a moment known in time is enough | **Proof.** Three overlapping operations on the timelines of p, q and r, with their dots; f sorts by the dots. Build: (L); a cut G, and (P); strongly linearizable ∎ **[ours, from section 4.7]** | 1.5 |
 | 41 | Some well-known implementations pass, others don't | Six small icons. Passes: code in a lock, fine-grained list, universal construction. Build: fails: bit register, Afek et al. snapshot, Herlihy–Wing queue | 1.5 |
 
-## Block 11: the counter game, atomic case (8 min)
+## Section 9: a case with no fix, atomic counters (8 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -158,7 +172,7 @@ They come back throughout, so the class learns each picture once.
 | 44 | Atomic counters: the score stays below a constant | The proof as an equation: K − 1 others. Build: divided by √n lines; the average; nothing changes in between; less than 1 + δ; the same proof as a formula | 3.5 |
 | 45 | We used "atomic" in exactly one place | The coin glued to the whole `fetch&inc`. Build: the same operation cut into many steps | 1 |
 
-## Block 12: the counter game, implemented case (17 min)
+## Section 9, continued: implemented counters (17 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
@@ -191,7 +205,7 @@ They come back throughout, so the class learns each picture once.
 
 Put √n on the horizontal axis: one line climbs and the other stays flat.
 
-## Block 13: wrap-up (3 min)
+## Summary (3 min)
 
 | # | Title | On the slide | Min |
 |---|---|---|---|
